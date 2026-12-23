@@ -39,7 +39,7 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "access": "public",
     "is_live": true,
     "regulatory_threshold": "Mínimo legal COMF: ≥ 9.00% (Prudencial SEPS ≥ 14.00%)",
-    "formula_display": "(𝑃𝑎𝑡𝑟𝑖𝑚𝑜𝑛𝑖𝑜 + 𝑅𝑒𝑠𝑢𝑙𝑡𝑎𝑑𝑜𝑠) 𝐴𝑐𝑡𝑖𝑣𝑜𝑠 𝐼𝑛𝑚𝑜𝑣𝑖𝑙𝑖𝑧𝑎𝑑𝑜𝑠",
+    "formula_display": "(𝑃𝑎𝑡𝑟𝑖𝑚𝑜𝑛𝑖𝑜 + 𝑅𝑒𝑠𝑢𝑙𝑡𝑎𝑑𝑜𝑠) / 𝐴𝑐𝑡𝑖𝑣𝑜𝑠 𝐼𝑛𝑚𝑜𝑣𝑖𝑙𝑖𝑧𝑎𝑑𝑜𝑠",
     "components_description": "Ficha Metodológica Nº 1 (Página 5 del documento oficial)"
   },
   {
@@ -55,7 +55,7 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "access": "public",
     "is_live": true,
     "regulatory_threshold": "Referencial prudencial: < 5.00%",
-    "formula_display": "𝐴𝑐𝑡𝑖𝑣𝑜𝑠 𝐼𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑜𝑠 𝑁𝑒𝑡𝑜𝑠 𝑇𝑜𝑡𝑎𝑙 𝐴𝑐𝑡𝑖𝑣𝑜𝑠",
+    "formula_display": "𝐴𝑐𝑡𝑖𝑣𝑜𝑠 𝐼𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑜𝑠 𝑁𝑒𝑡𝑜𝑠 / 𝑇𝑜𝑡𝑎𝑙 𝐴𝑐𝑡𝑖𝑣𝑜𝑠",
     "components_description": "Ficha Metodológica Nº 2 (Página 10 del documento oficial)"
   },
   {
@@ -71,13 +71,13 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "access": "public",
     "is_live": true,
     "regulatory_threshold": "Referencial prudencial: ≥ 80.00%",
-    "formula_display": "𝐴𝑐𝑡𝑖𝑣𝑜𝑠 𝑃𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑜𝑠 𝑇𝑜𝑡𝑎𝑙 𝐴𝑐𝑡𝑖𝑣𝑜𝑠",
+    "formula_display": "𝐴𝑐𝑡𝑖𝑣𝑜𝑠 𝑃𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑜𝑠 / 𝑇𝑜𝑡𝑎𝑙 𝐴𝑐𝑡𝑖𝑣𝑜𝑠",
     "components_description": "Ficha Metodológica Nº 3 (Página 15 del documento oficial)"
   },
   {
     "id": "seps_4_utilizaci_n_del_pasivo_con_costo_",
     "seps_ficha_number": 4,
-    "name": "Utilización del Pasivo con Costo en Relación a la",
+    "name": "Utilización del Pasivo con Costo en Relación a la Productividad Generada",
     "short_name": "Utilización Pasivo",
     "category": "liquidez",
     "description": "Mide la eficiente utilización de pasivos con costo  como fuente de productividad.",
@@ -87,7 +87,7 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "access": "public",
     "is_live": true,
     "regulatory_threshold": "Referencial prudencial: ≥ 100.00%",
-    "formula_display": "𝐴𝑐𝑡𝑖𝑣𝑜𝑠 𝑃𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑜𝑠 𝑃𝑎𝑠𝑖𝑣𝑜𝑠 𝑐𝑜𝑛 𝑐𝑜𝑠𝑡𝑜",
+    "formula_display": "𝐴𝑐𝑡𝑖𝑣𝑜𝑠 𝑃𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑜𝑠 / 𝑃𝑎𝑠𝑖𝑣𝑜𝑠 𝐶𝑜𝑛 𝐶𝑜𝑠𝑡𝑜",
     "components_description": "Ficha Metodológica Nº 4 (Página 20 del documento oficial)"
   },
   {
@@ -103,7 +103,7 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "access": "public",
     "is_live": true,
     "regulatory_threshold": "Referencial prudencial: < 5.00%",
-    "formula_display": "𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐼𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐵𝑟𝑢𝑡𝑎",
+    "formula_display": "𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐼𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 / 𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐵𝑟𝑢𝑡𝑎",
     "components_description": "Ficha Metodológica Nº 5 (Página 25 del documento oficial)"
   },
   {
@@ -119,7 +119,7 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "access": "accredited",
     "is_live": true,
     "regulatory_threshold": "Referencial prudencial: < 4.50%",
-    "formula_display": "𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐼𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝐶𝑜𝑚𝑒𝑟𝑐𝑖𝑎𝑙 𝑃𝑟𝑖𝑜𝑟𝑖𝑡𝑎𝑟𝑖𝑜  𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐵𝑟𝑢𝑡𝑎 𝐶𝑜𝑚𝑒𝑟𝑐𝑖𝑎𝑙 𝑃𝑟𝑖𝑜𝑟𝑖𝑡𝑎𝑟𝑖𝑜",
+    "formula_display": "𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐼𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝐶𝑜𝑚𝑒𝑟𝑐𝑖𝑎𝑙 𝑃𝑟𝑖𝑜𝑟𝑖𝑡𝑎𝑟𝑖𝑜 / 𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐵𝑟𝑢𝑡𝑎 𝐶𝑜𝑚𝑒𝑟𝑐𝑖𝑎𝑙 𝑃𝑟𝑖𝑜𝑟𝑖𝑡𝑎𝑟𝑖𝑜",
     "components_description": "Ficha Metodológica Nº 6 (Página 30 del documento oficial)"
   },
   {
@@ -135,7 +135,7 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "access": "accredited",
     "is_live": true,
     "regulatory_threshold": "Referencial prudencial: < 5.50%",
-    "formula_display": "𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐼𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝑑𝑒 𝐶𝑜𝑛𝑠𝑢𝑚𝑜 𝑃𝑟𝑖𝑜𝑟𝑖𝑡𝑎𝑟𝑖𝑜  𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐵𝑟𝑢𝑡𝑎 𝑑𝑒 𝐶𝑜𝑛𝑠𝑢𝑚𝑜 𝑃𝑟𝑖𝑜𝑟𝑖𝑡𝑎𝑟𝑖𝑜",
+    "formula_display": "𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐼𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝑑𝑒 𝐶𝑜𝑛𝑠𝑢𝑚𝑜 𝑃𝑟𝑖𝑜𝑟𝑖𝑡𝑎𝑟𝑖𝑜 / 𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐵𝑟𝑢𝑡𝑎 𝑑𝑒 𝐶𝑜𝑛𝑠𝑢𝑚𝑜 𝑃𝑟𝑖𝑜𝑟𝑖𝑡𝑎𝑟𝑖𝑜",
     "components_description": "Ficha Metodológica Nº 7 (Página 34 del documento oficial)"
   },
   {
@@ -151,7 +151,7 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "access": "accredited",
     "is_live": true,
     "regulatory_threshold": "Referencial prudencial: < 4.00%",
-    "formula_display": "𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐼𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝐼𝑛𝑚𝑜𝑏𝑖𝑙𝑖𝑎𝑟𝑖𝑎  𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐵𝑟𝑢𝑡𝑎 𝐼𝑛𝑚𝑜𝑏𝑖𝑙𝑖𝑎𝑟𝑖𝑎",
+    "formula_display": "𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐼𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝐼𝑛𝑚𝑜𝑏𝑖𝑙𝑖𝑎𝑟𝑖𝑎 / 𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐵𝑟𝑢𝑡𝑎 𝐼𝑛𝑚𝑜𝑏𝑖𝑙𝑖𝑎𝑟𝑖𝑎",
     "components_description": "Ficha Metodológica Nº 8 (Página 38 del documento oficial)"
   },
   {
@@ -167,7 +167,7 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "access": "public",
     "is_live": true,
     "regulatory_threshold": "Referencial prudencial: < 6.50%",
-    "formula_display": "𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐼𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝑑𝑒  𝑀𝑖𝑐𝑟𝑜𝑐𝑟é𝑑𝑖𝑡𝑜  𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐵𝑟𝑢𝑡𝑎 𝑑𝑒 𝑀𝑖𝑐𝑟𝑜𝑐𝑟é𝑑𝑖𝑡𝑜",
+    "formula_display": "𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐼𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝑑𝑒 𝑀𝑖𝑐𝑟𝑜𝑐𝑟é𝑑𝑖𝑡𝑜 / 𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐵𝑟𝑢𝑡𝑎 𝑑𝑒 𝑀𝑖𝑐𝑟𝑜𝑐𝑟é𝑑𝑖𝑡𝑜",
     "components_description": "Ficha Metodológica Nº 9 (Página 42 del documento oficial)"
   },
   {
@@ -183,7 +183,7 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "access": "accredited",
     "is_live": true,
     "regulatory_threshold": "Referencial prudencial: < 5.00%",
-    "formula_display": "𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐼𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝑃𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐵𝑟𝑢𝑡𝑎 𝑃𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎",
+    "formula_display": "𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐼𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝑃𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 / 𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐵𝑟𝑢𝑡𝑎 𝑃𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎",
     "components_description": "Ficha Metodológica Nº 10 (Página 46 del documento oficial)"
   },
   {
@@ -199,7 +199,7 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "access": "accredited",
     "is_live": true,
     "regulatory_threshold": "Referencial prudencial: < 5.00%",
-    "formula_display": "𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐼𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝐶𝑜𝑚𝑒𝑟𝑐𝑖𝑎𝑙 𝑂𝑟𝑑𝑖𝑛𝑎𝑟𝑖𝑜  𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐵𝑟𝑢𝑡𝑎 𝐶𝑜𝑚𝑒𝑟𝑐𝑖𝑎𝑙 𝑂𝑟𝑑𝑖𝑛𝑎𝑟𝑖𝑜",
+    "formula_display": "𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐼𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝐶𝑜𝑚𝑒𝑟𝑐𝑖𝑎𝑙 𝑂𝑟𝑑𝑖𝑛𝑎𝑟𝑖𝑜 / 𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐵𝑟𝑢𝑡𝑎 𝐶𝑜𝑚𝑒𝑟𝑐𝑖𝑎𝑙 𝑂𝑟𝑑𝑖𝑛𝑎𝑟𝑖𝑜",
     "components_description": "Ficha Metodológica Nº 11 (Página 50 del documento oficial)"
   },
   {
@@ -215,7 +215,7 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "access": "accredited",
     "is_live": true,
     "regulatory_threshold": "Referencial prudencial: < 5.50%",
-    "formula_display": "𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐼𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝑑𝑒 𝐶𝑜𝑛𝑠𝑢𝑚𝑜 𝑂𝑟𝑑𝑖𝑛𝑎𝑟𝑖𝑜  𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐵𝑟𝑢𝑡𝑎 𝑑𝑒 𝐶𝑜𝑛𝑠𝑢𝑚𝑜 𝑂𝑟𝑑𝑖𝑛𝑎𝑟𝑖𝑜",
+    "formula_display": "𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐼𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝑑𝑒 𝐶𝑜𝑛𝑠𝑢𝑚𝑜 𝑂𝑟𝑑𝑖𝑛𝑎𝑟𝑖𝑜 / 𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐵𝑟𝑢𝑡𝑎 𝑑𝑒 𝐶𝑜𝑛𝑠𝑢𝑚𝑜 𝑂𝑟𝑑𝑖𝑛𝑎𝑟𝑖𝑜",
     "components_description": "Ficha Metodológica Nº 12 (Página 54 del documento oficial)"
   },
   {
@@ -231,7 +231,7 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "access": "accredited",
     "is_live": true,
     "regulatory_threshold": "Referencial prudencial: < 3.50%",
-    "formula_display": "𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐼𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝑑𝑒 𝑉𝑖𝑣𝑖𝑒𝑛𝑑𝑎 𝑑𝑒 𝐼𝑛𝑡𝑒𝑟é𝑠 𝑃ú𝑏𝑙𝑖𝑐𝑜  𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐵𝑟𝑢𝑡𝑎 𝑑𝑒 𝑉𝑖𝑣𝑖𝑒𝑛𝑑𝑎 𝑑𝑒 𝐼𝑛𝑡𝑒𝑟é𝑠 𝑃ú𝑏𝑙𝑖𝑐𝑜",
+    "formula_display": "𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐼𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝑑𝑒 𝑉𝑖𝑣𝑖𝑒𝑛𝑑𝑎 𝑑𝑒 𝐼𝑛𝑡𝑒𝑟é𝑠 𝑃ú𝑏𝑙𝑖𝑐𝑜 / 𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐵𝑟𝑢𝑡𝑎 𝑑𝑒 𝑉𝑖𝑣𝑖𝑒𝑛𝑑𝑎 𝑑𝑒 𝐼𝑛𝑡𝑒𝑟é𝑠 𝑃ú𝑏𝑙𝑖𝑐𝑜",
     "components_description": "Ficha Metodológica Nº 13 (Página 58 del documento oficial)"
   },
   {
@@ -247,7 +247,7 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "access": "accredited",
     "is_live": true,
     "regulatory_threshold": "Referencial prudencial: < 5.00%",
-    "formula_display": "𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐼𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝐸𝑑𝑢𝑐𝑎𝑡𝑖𝑣𝑎  𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐵𝑟𝑢𝑡𝑎 𝐸𝑑𝑢𝑐𝑎𝑡𝑖𝑣𝑎",
+    "formula_display": "𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐼𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝐸𝑑𝑢𝑐𝑎𝑡𝑖𝑣𝑎 / 𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐵𝑟𝑢𝑡𝑎 𝐸𝑑𝑢𝑐𝑎𝑡𝑖𝑣𝑎",
     "components_description": "Ficha Metodológica Nº 14 (Página 62 del documento oficial)"
   },
   {
@@ -263,7 +263,7 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "access": "accredited",
     "is_live": true,
     "regulatory_threshold": "Referencial prudencial: < 4.50%",
-    "formula_display": "𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐼𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝐶𝑜𝑚𝑒𝑟𝑐𝑖𝑎𝑙  𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐵𝑟𝑢𝑡𝑎 𝐶𝑜𝑚𝑒𝑟𝑐𝑖𝑎𝑙",
+    "formula_display": "𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐼𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝐶𝑜𝑚𝑒𝑟𝑐𝑖𝑎𝑙 / 𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐵𝑟𝑢𝑡𝑎 𝐶𝑜𝑚𝑒𝑟𝑐𝑖𝑎𝑙",
     "components_description": "Ficha Metodológica Nº 15 (Página 66 del documento oficial)"
   },
   {
@@ -279,7 +279,7 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "access": "public",
     "is_live": true,
     "regulatory_threshold": "Referencial prudencial: < 5.50%",
-    "formula_display": "𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐼𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝑑𝑒 𝐶𝑜𝑛𝑠𝑢𝑚𝑜  𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐵𝑟𝑢𝑡𝑎 𝑑𝑒 𝐶𝑜𝑛𝑠𝑢𝑚𝑜",
+    "formula_display": "𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐼𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝑑𝑒 𝐶𝑜𝑛𝑠𝑢𝑚𝑜 / 𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐵𝑟𝑢𝑡𝑎 𝑑𝑒 𝐶𝑜𝑛𝑠𝑢𝑚𝑜",
     "components_description": "Ficha Metodológica Nº 16 (Página 70 del documento oficial)"
   },
   {
@@ -295,7 +295,7 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "access": "accredited",
     "is_live": true,
     "regulatory_threshold": "Referencial prudencial: < 4.00%",
-    "formula_display": "𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐼𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝑑𝑒 𝑉𝑖𝑣𝑖𝑒𝑛𝑑𝑎  𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐵𝑟𝑢𝑡𝑎 𝑑𝑒 𝑉𝑖𝑣𝑖𝑒𝑛𝑑𝑎",
+    "formula_display": "𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐼𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝑑𝑒 𝑉𝑖𝑣𝑖𝑒𝑛𝑑𝑎 / 𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐵𝑟𝑢𝑡𝑎 𝑑𝑒 𝑉𝑖𝑣𝑖𝑒𝑛𝑑𝑎",
     "components_description": "Ficha Metodológica Nº 17 (Página 75 del documento oficial)"
   },
   {
@@ -311,7 +311,7 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "access": "public",
     "is_live": true,
     "regulatory_threshold": "Mínimo regulatorio SEPS: ≥ 100.00%",
-    "formula_display": "𝑃𝑟𝑜𝑣𝑖𝑠𝑖ó𝑛 𝑑𝑒 𝑐𝑎𝑟𝑡𝑒𝑟𝑎 𝑑𝑒 𝑐𝑟é𝑑𝑖𝑡𝑜 𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝑖𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝑏𝑟𝑢𝑡𝑎",
+    "formula_display": "𝑃𝑟𝑜𝑣𝑖𝑠𝑖ó𝑛 𝑑𝑒 𝑐𝑎𝑟𝑡𝑒𝑟𝑎 𝑑𝑒 𝑐𝑟é𝑑𝑖𝑡𝑜 / 𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝑖𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝑏𝑟𝑢𝑡𝑎",
     "components_description": "Ficha Metodológica Nº 18 (Página 79 del documento oficial)"
   },
   {
@@ -327,7 +327,7 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "access": "accredited",
     "is_live": true,
     "regulatory_threshold": "Mínimo regulatorio SEPS: ≥ 100.00%",
-    "formula_display": "𝑃𝑟𝑜𝑣𝑖𝑠𝑖ó𝑛 𝑑𝑒 𝑐𝑎𝑟𝑡𝑒𝑟𝑎 𝑐𝑜𝑚𝑒𝑟𝑐𝑖𝑎𝑙 𝑝𝑟𝑖𝑜𝑟𝑖𝑡𝑎𝑟𝑖𝑜 𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝑖𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝑑𝑒 𝑙𝑎 𝑐𝑎𝑟𝑡𝑒𝑟𝑎 𝑐𝑜𝑚𝑒𝑟𝑐𝑖𝑎𝑙 𝑝𝑟𝑖𝑜𝑟𝑖𝑡𝑎𝑟𝑖𝑜",
+    "formula_display": "𝑃𝑟𝑜𝑣𝑖𝑠𝑖ó𝑛 𝑑𝑒 𝑐𝑎𝑟𝑡𝑒𝑟𝑎 𝑐𝑜𝑚𝑒𝑟𝑐𝑖𝑎𝑙 𝑝𝑟𝑖𝑜𝑟𝑖𝑡𝑎𝑟𝑖𝑜 / 𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝑖𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝑑𝑒 𝑙𝑎 𝑐𝑎𝑟𝑡𝑒𝑟𝑎 𝑐𝑜𝑚𝑒𝑟𝑐𝑖𝑎𝑙 𝑝𝑟𝑖𝑜𝑟𝑖𝑡𝑎𝑟𝑖𝑜",
     "components_description": "Ficha Metodológica Nº 19 (Página 85 del documento oficial)"
   },
   {
@@ -343,7 +343,7 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "access": "accredited",
     "is_live": true,
     "regulatory_threshold": "Mínimo regulatorio SEPS: ≥ 100.00%",
-    "formula_display": "𝑃𝑟𝑜𝑣𝑖𝑠𝑖ó𝑛 𝑑𝑒 𝑐𝑎𝑟𝑡𝑒𝑟𝑎 𝑑𝑒 𝑐𝑜𝑛𝑠𝑢𝑚𝑜 𝑝𝑟𝑖𝑜𝑟𝑖𝑡𝑎𝑟𝑖𝑜 𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝑖𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝑑𝑒 𝑙𝑎 𝑐𝑎𝑟𝑡𝑒𝑟𝑎 𝑑𝑒 𝑐𝑜𝑛𝑠𝑢𝑚𝑜 𝑝𝑟𝑖𝑜𝑟𝑖𝑡𝑎𝑟𝑖𝑜",
+    "formula_display": "𝑃𝑟𝑜𝑣𝑖𝑠𝑖ó𝑛 𝑑𝑒 𝑐𝑎𝑟𝑡𝑒𝑟𝑎 𝑑𝑒 𝑐𝑜𝑛𝑠𝑢𝑚𝑜 𝑝𝑟𝑖𝑜𝑟𝑖𝑡𝑎𝑟𝑖𝑜 / 𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝑖𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝑑𝑒 𝑙𝑎 𝑐𝑎𝑟𝑡𝑒𝑟𝑎 𝑑𝑒 𝑐𝑜𝑛𝑠𝑢𝑚𝑜 𝑝𝑟𝑖𝑜𝑟𝑖𝑡𝑎𝑟𝑖𝑜",
     "components_description": "Ficha Metodológica Nº 20 (Página 89 del documento oficial)"
   },
   {
@@ -359,7 +359,7 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "access": "accredited",
     "is_live": true,
     "regulatory_threshold": "Mínimo regulatorio SEPS: ≥ 100.00%",
-    "formula_display": "𝑃𝑟𝑜𝑣𝑖𝑠𝑖ó𝑛 𝑑𝑒 𝑐𝑎𝑟𝑡𝑒𝑟𝑎 𝑖𝑛𝑚𝑜𝑏𝑖𝑙𝑖𝑎𝑟𝑖𝑎 𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝑖𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝑖𝑛𝑚𝑜𝑏𝑖𝑙𝑖𝑎𝑟𝑖𝑎",
+    "formula_display": "𝑃𝑟𝑜𝑣𝑖𝑠𝑖ó𝑛 𝑑𝑒 𝑐𝑎𝑟𝑡𝑒𝑟𝑎 𝑖𝑛𝑚𝑜𝑏𝑖𝑙𝑖𝑎𝑟𝑖𝑎 / 𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝑖𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝑖𝑛𝑚𝑜𝑏𝑖𝑙𝑖𝑎𝑟𝑖𝑎",
     "components_description": "Ficha Metodológica Nº 21 (Página 93 del documento oficial)"
   },
   {
@@ -375,7 +375,7 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "access": "accredited",
     "is_live": true,
     "regulatory_threshold": "Mínimo regulatorio SEPS: ≥ 100.00%",
-    "formula_display": "𝑃𝑟𝑜𝑣𝑖𝑠𝑖ó𝑛 𝑑𝑒 𝑐𝑎𝑟𝑡𝑒𝑟𝑎 𝑑𝑒 𝑚𝑖𝑐𝑟𝑜𝑐𝑟é𝑑𝑖𝑡𝑜 𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝑖𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝑑𝑒 𝑚𝑖𝑐𝑟𝑜𝑐𝑟é𝑑𝑖𝑡𝑜",
+    "formula_display": "𝑃𝑟𝑜𝑣𝑖𝑠𝑖ó𝑛 𝑑𝑒 𝑐𝑎𝑟𝑡𝑒𝑟𝑎 𝑑𝑒 𝑚𝑖𝑐𝑟𝑜𝑐𝑟é𝑑𝑖𝑡𝑜 / 𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝑖𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝑑𝑒 𝑚𝑖𝑐𝑟𝑜𝑐𝑟é𝑑𝑖𝑡𝑜",
     "components_description": "Ficha Metodológica Nº 22 (Página 97 del documento oficial)"
   },
   {
@@ -391,7 +391,7 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "access": "accredited",
     "is_live": true,
     "regulatory_threshold": "Mínimo regulatorio SEPS: ≥ 100.00%",
-    "formula_display": "𝑃𝑟𝑜𝑣𝑖𝑠𝑖ó𝑛 𝑑𝑒 𝑐𝑎𝑟𝑡𝑒𝑟𝑎 𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝑖𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎",
+    "formula_display": "𝑃𝑟𝑜𝑣𝑖𝑠𝑖ó𝑛 𝑑𝑒 𝑐𝑎𝑟𝑡𝑒𝑟𝑎 𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 / 𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝑖𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎",
     "components_description": "Ficha Metodológica Nº 23 (Página 101 del documento oficial)"
   },
   {
@@ -407,7 +407,7 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "access": "accredited",
     "is_live": true,
     "regulatory_threshold": "Mínimo regulatorio SEPS: ≥ 100.00%",
-    "formula_display": "𝑃𝑟𝑜𝑣𝑖𝑠𝑖ó𝑛 𝑑𝑒 𝑐𝑎𝑟𝑡𝑒𝑟𝑎 𝑐𝑜𝑚𝑒𝑟𝑐𝑖𝑎𝑙 𝑜𝑟𝑑𝑖𝑛𝑎𝑟𝑖𝑜 𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝑖𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝑐𝑜𝑚𝑒𝑟𝑐𝑖𝑎𝑙 𝑜𝑟𝑑𝑖𝑛𝑎𝑟𝑖𝑜",
+    "formula_display": "𝑃𝑟𝑜𝑣𝑖𝑠𝑖ó𝑛 𝑑𝑒 𝑐𝑎𝑟𝑡𝑒𝑟𝑎 𝑐𝑜𝑚𝑒𝑟𝑐𝑖𝑎𝑙 𝑜𝑟𝑑𝑖𝑛𝑎𝑟𝑖𝑜 / 𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝑖𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝑐𝑜𝑚𝑒𝑟𝑐𝑖𝑎𝑙 𝑜𝑟𝑑𝑖𝑛𝑎𝑟𝑖𝑜",
     "components_description": "Ficha Metodológica Nº 24 (Página 106 del documento oficial)"
   },
   {
@@ -423,7 +423,7 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "access": "accredited",
     "is_live": true,
     "regulatory_threshold": "Mínimo regulatorio SEPS: ≥ 100.00%",
-    "formula_display": "𝑃𝑟𝑜𝑣𝑖𝑠𝑖ó𝑛 𝑑𝑒 𝑐𝑎𝑟𝑡𝑒𝑟𝑎 𝑑𝑒 𝑐𝑜𝑛𝑠𝑢𝑚𝑜 𝑜𝑟𝑑𝑖𝑛𝑎𝑟𝑖𝑜 𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝑖𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝑑𝑒 𝑐𝑜𝑛𝑠𝑢𝑚𝑜 𝑜𝑟𝑑𝑖𝑛𝑎𝑟𝑖𝑜",
+    "formula_display": "𝑃𝑟𝑜𝑣𝑖𝑠𝑖ó𝑛 𝑑𝑒 𝑐𝑎𝑟𝑡𝑒𝑟𝑎 𝑑𝑒 𝑐𝑜𝑛𝑠𝑢𝑚𝑜 𝑜𝑟𝑑𝑖𝑛𝑎𝑟𝑖𝑜 / 𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝑖𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝑑𝑒 𝑐𝑜𝑛𝑠𝑢𝑚𝑜 𝑜𝑟𝑑𝑖𝑛𝑎𝑟𝑖𝑜",
     "components_description": "Ficha Metodológica Nº 25 (Página 110 del documento oficial)"
   },
   {
@@ -439,7 +439,7 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "access": "accredited",
     "is_live": true,
     "regulatory_threshold": "Mínimo regulatorio SEPS: ≥ 100.00%",
-    "formula_display": "𝑃𝑟𝑜𝑣𝑖𝑠𝑖ó𝑛 𝑑𝑒 𝑐𝑎𝑟𝑡𝑒𝑟𝑎 𝑑𝑒 𝑣𝑖𝑣𝑖𝑒𝑛𝑑𝑎 𝑑𝑒 𝑖𝑛𝑡𝑒𝑟é𝑠 𝑝ú𝑏𝑙𝑖𝑐𝑜 𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝑖𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝑑𝑒 𝑐𝑎𝑟𝑡𝑒𝑟𝑎 𝑑𝑒 𝑣𝑖𝑣𝑖𝑒𝑛𝑑𝑎 𝑑𝑒 𝑖𝑛𝑡𝑒𝑟é𝑠 𝑝ú𝑏𝑙𝑖𝑐𝑜",
+    "formula_display": "𝑃𝑟𝑜𝑣𝑖𝑠𝑖ó𝑛 𝑑𝑒 𝑐𝑎𝑟𝑡𝑒𝑟𝑎 𝑑𝑒 𝑣𝑖𝑣𝑖𝑒𝑛𝑑𝑎 𝑑𝑒 𝑖𝑛𝑡𝑒𝑟é𝑠 𝑝ú𝑏𝑙𝑖𝑐𝑜 / 𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝑖𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝑑𝑒 𝑐𝑎𝑟𝑡𝑒𝑟𝑎 𝑑𝑒 𝑣𝑖𝑣𝑖𝑒𝑛𝑑𝑎 𝑑𝑒 𝐼𝑛𝑡𝑒𝑟é𝑠 𝑃ú𝑏𝑙𝑖𝑐𝑜",
     "components_description": "Ficha Metodológica Nº 26 (Página 114 del documento oficial)"
   },
   {
@@ -455,7 +455,7 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "access": "accredited",
     "is_live": true,
     "regulatory_threshold": "Mínimo regulatorio SEPS: ≥ 100.00%",
-    "formula_display": "𝑃𝑟𝑜𝑣𝑖𝑠𝑖ó𝑛 𝑑𝑒 𝑐𝑎𝑟𝑡𝑒𝑟𝑎 𝑑𝑒 𝑐𝑟é𝑑𝑖𝑡𝑜 𝑒𝑑𝑢𝑐𝑎𝑡𝑖𝑣𝑜 𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝑖𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝑑𝑒 𝑐𝑎𝑟𝑡𝑒𝑟𝑎 𝑑𝑒 𝑐𝑟é𝑑𝑖𝑡𝑜 𝑒𝑑𝑢𝑐𝑎𝑡𝑖𝑣𝑜",
+    "formula_display": "𝑃𝑟𝑜𝑣𝑖𝑠𝑖ó𝑛 𝑑𝑒 𝑐𝑎𝑟𝑡𝑒𝑟𝑎 𝑑𝑒 𝑐𝑟é𝑑𝑖𝑡𝑜 𝑒𝑑𝑢𝑐𝑎𝑡𝑖𝑣𝑜 / 𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝑖𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝑑𝑒 𝑐𝑎𝑟𝑡𝑒𝑟𝑎 𝑑𝑒 𝑐𝑟é𝑑𝑖𝑡𝑜 𝑒𝑑𝑢𝑐𝑎𝑡𝑖𝑣𝑜",
     "components_description": "Ficha Metodológica Nº 27 (Página 118 del documento oficial)"
   },
   {
@@ -471,7 +471,7 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "access": "accredited",
     "is_live": true,
     "regulatory_threshold": "Mínimo regulatorio SEPS: ≥ 100.00%",
-    "formula_display": "𝑃𝑟𝑜𝑣𝑖𝑠𝑖ó𝑛 𝑑𝑒 𝑐𝑎𝑟𝑡𝑒𝑟𝑎 𝑐𝑜𝑚𝑒𝑟𝑐𝑖𝑎𝑙 𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝑖𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝑐𝑜𝑚𝑒𝑟𝑐𝑖𝑎𝑙",
+    "formula_display": "𝑃𝑟𝑜𝑣𝑖𝑠𝑖ó𝑛 𝑑𝑒 𝑐𝑎𝑟𝑡𝑒𝑟𝑎 𝑐𝑜𝑚𝑒𝑟𝑐𝑖𝑎𝑙 / 𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝑖𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝑐𝑜𝑚𝑒𝑟𝑐𝑖𝑎𝑙",
     "components_description": "Ficha Metodológica Nº 28 (Página 122 del documento oficial)"
   },
   {
@@ -487,7 +487,7 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "access": "accredited",
     "is_live": true,
     "regulatory_threshold": "Mínimo regulatorio SEPS: ≥ 100.00%",
-    "formula_display": "𝑃𝑟𝑜𝑣𝑖𝑠𝑖ó𝑛 𝑑𝑒 𝑐𝑎𝑟𝑡𝑒𝑟𝑎 𝑑𝑒 𝑐𝑜𝑛𝑠𝑢𝑚𝑜 𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝑖𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝑑𝑒 𝑐𝑜𝑛𝑠𝑢𝑚𝑜",
+    "formula_display": "𝑃𝑟𝑜𝑣𝑖𝑠𝑖ó𝑛 𝑑𝑒 𝑐𝑎𝑟𝑡𝑒𝑟𝑎 𝑑𝑒 𝑐𝑜𝑛𝑠𝑢𝑚𝑜 / 𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝑖𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝑑𝑒 𝑐𝑜𝑛𝑠𝑢𝑚𝑜",
     "components_description": "Ficha Metodológica Nº 29 (Página 126 del documento oficial)"
   },
   {
@@ -503,7 +503,7 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "access": "accredited",
     "is_live": true,
     "regulatory_threshold": "Mínimo regulatorio SEPS: ≥ 100.00%",
-    "formula_display": "𝑃𝑟𝑜𝑣𝑖𝑠𝑖ó𝑛 𝑑𝑒 𝑐𝑎𝑟𝑡𝑒𝑟𝑎 𝑑𝑒 𝑣𝑖𝑣𝑖𝑒𝑛𝑑𝑎 𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝑖𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝑑𝑒 𝑣𝑖𝑣𝑖𝑒𝑛𝑑𝑎",
+    "formula_display": "𝑃𝑟𝑜𝑣𝑖𝑠𝑖ó𝑛 𝑑𝑒 𝑐𝑎𝑟𝑡𝑒𝑟𝑎 𝑑𝑒 𝑣𝑖𝑣𝑖𝑒𝑛𝑑𝑎 / 𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝑖𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 𝑑𝑒 𝑣𝑖𝑣𝑖𝑒𝑛𝑑𝑎",
     "components_description": "Ficha Metodológica Nº 30 (Página 131 del documento oficial)"
   },
   {
@@ -519,7 +519,7 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "access": "public",
     "is_live": true,
     "regulatory_threshold": "Límite prudencial deseable: < 5.00%",
-    "formula_display": "𝐺𝑎𝑠𝑡𝑜𝑠 𝑑𝑒 𝑜𝑝𝑒𝑟𝑎𝑐𝑖ó𝑛 𝑒𝑠𝑡𝑖𝑚𝑎𝑑𝑜 𝑇𝑜𝑡𝑎𝑙 𝑎𝑐𝑡𝑖𝑣𝑜 𝑝𝑟𝑜𝑚𝑒𝑑𝑖𝑜",
+    "formula_display": "𝐺𝑎𝑠𝑡𝑜𝑠 𝑑𝑒 𝑜𝑝𝑒𝑟𝑎𝑐𝑖ó𝑛 𝑒𝑠𝑡𝑖𝑚𝑎𝑑𝑜 / 𝑇𝑜𝑡𝑎𝑙 𝑎𝑐𝑡𝑖𝑣𝑜 𝑝𝑟𝑜𝑚𝑒𝑑𝑖𝑜",
     "components_description": "Ficha Metodológica Nº 31 (Página 135 del documento oficial)"
   },
   {
@@ -535,7 +535,7 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "access": "public",
     "is_live": true,
     "regulatory_threshold": "Referencial de mercado: < 75.00%",
-    "formula_display": "𝐺𝑎𝑠𝑡𝑜𝑠 𝑑𝑒 𝑜𝑝𝑒𝑟𝑎𝑐𝑖ó𝑛  𝑀𝑎𝑟𝑔𝑒𝑛 𝐹𝑖𝑛𝑎𝑛𝑐𝑖𝑒𝑟𝑜 𝑁𝑒𝑡𝑜",
+    "formula_display": "𝐺𝑎𝑠𝑡𝑜𝑠 𝑑𝑒 𝑜𝑝𝑒𝑟𝑎𝑐𝑖ó𝑛 / 𝑀𝑎𝑟𝑔𝑒𝑛 𝐹𝑖𝑛𝑎𝑛𝑐𝑖𝑒𝑟𝑜 𝑁𝑒𝑡𝑜",
     "components_description": "Ficha Metodológica Nº 32 (Página 139 del documento oficial)"
   },
   {
@@ -551,7 +551,7 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "access": "public",
     "is_live": true,
     "regulatory_threshold": "Referencial de mercado: < 35.00%",
-    "formula_display": "𝐺𝑎𝑠𝑡𝑜𝑠 𝑑𝑒 𝑝𝑒𝑟𝑠𝑜𝑛𝑎𝑙 𝑒𝑠𝑡𝑖𝑚𝑎𝑑𝑜  𝐴𝑐𝑡𝑖𝑣𝑜 𝑝𝑟𝑜𝑚𝑒𝑑𝑖𝑜",
+    "formula_display": "𝐺𝑎𝑠𝑡𝑜𝑠 𝑑𝑒 𝑝𝑒𝑟𝑠𝑜𝑛𝑎𝑙 𝑒𝑠𝑡𝑖𝑚𝑎𝑑𝑜 / 𝐴𝑐𝑡𝑖𝑣𝑜 𝑝𝑟𝑜𝑚𝑒𝑑𝑖𝑜",
     "components_description": "Ficha Metodológica Nº 33 (Página 143 del documento oficial)"
   },
   {
@@ -567,7 +567,7 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "access": "public",
     "is_live": true,
     "regulatory_threshold": "Benchmark prudencial: ≥ 8.00%",
-    "formula_display": "𝐼𝑛𝑔𝑟𝑒𝑠𝑜𝑠 − 𝐺𝑎𝑠𝑡𝑜𝑠  𝑃𝑎𝑡𝑟𝑖𝑚𝑜𝑛𝑖𝑜 𝑝𝑟𝑜𝑚𝑒𝑑𝑖𝑜",
+    "formula_display": "𝐼𝑛𝑔𝑟𝑒𝑠𝑜𝑠 − 𝐺𝑎𝑠𝑡𝑜𝑠 / 𝑃𝑎𝑡𝑟𝑖𝑚𝑜𝑛𝑖𝑜 𝑝𝑟𝑜𝑚𝑒𝑑𝑖𝑜",
     "components_description": "Ficha Metodológica Nº 34 (Página 147 del documento oficial)"
   },
   {
@@ -583,7 +583,7 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "access": "public",
     "is_live": true,
     "regulatory_threshold": "Benchmark prudencial: ≥ 1.00%",
-    "formula_display": "𝐼𝑛𝑔𝑟𝑒𝑠𝑜𝑠 − 𝐺𝑎𝑠𝑡𝑜𝑠  𝐴𝑐𝑡𝑖𝑣𝑜 𝑝𝑟𝑜𝑚𝑒𝑑𝑖𝑜",
+    "formula_display": "𝐼𝑛𝑔𝑟𝑒𝑠𝑜𝑠 − 𝐺𝑎𝑠𝑡𝑜𝑠 / 𝐴𝑐𝑡𝑖𝑣𝑜 𝑝𝑟𝑜𝑚𝑒𝑑𝑖𝑜",
     "components_description": "Ficha Metodológica Nº 35 (Página 151 del documento oficial)"
   },
   {
@@ -599,14 +599,14 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "access": "public",
     "is_live": true,
     "regulatory_threshold": "Rango prudencial sano: 85.00% - 105.00%",
-    "formula_display": "𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐵𝑟𝑢𝑡𝑎  𝐷𝑒𝑝ó𝑠𝑖𝑡𝑜𝑠 𝑎 𝑃𝑎𝑙𝑧𝑜𝑠 + 𝐷𝑒𝑝ó𝑠𝑖𝑡𝑜𝑠 𝑎 𝑃𝑎𝑙𝑧𝑜",
+    "formula_display": "𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐵𝑟𝑢𝑡𝑎 / 𝐷𝑒𝑝ó𝑠𝑖𝑡𝑜𝑠 𝑎 𝑃𝑎𝑙𝑧𝑜𝑠 + 𝐷𝑒𝑝ó𝑠𝑖𝑡𝑜𝑠 𝑎 𝑃𝑎𝑙𝑧𝑜",
     "components_description": "Ficha Metodológica Nº 36 (Página 155 del documento oficial)"
   },
   {
     "id": "seps_37_margen_de_intermediaci_n_estimad",
     "seps_ficha_number": 37,
     "name": "Margen de Intermediación Estimado sobre",
-    "short_name": "Margen de Intermediación ...",
+    "short_name": "Margen de Intermediación …",
     "category": "rentabilidad",
     "description": "Mide la rentabilidad de la gestión operativa en   relación al patrimonio promedio. La relación entre   más alta es mejor.",
     "unit": "percent",
@@ -615,7 +615,7 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "access": "accredited",
     "is_live": true,
     "regulatory_threshold": "Referencial de mercado: ≥ 15.00%",
-    "formula_display": "𝑀𝑎𝑟𝑔𝑒𝑛 𝑑𝑒 𝑖𝑛𝑡𝑒𝑟𝑚𝑒𝑑𝑖𝑎𝑐𝑖ó𝑛 𝑒𝑠𝑡𝑖𝑚𝑎𝑑𝑜  𝑃𝑎𝑡𝑟𝑖𝑚𝑜𝑛𝑖𝑜 𝑝𝑟𝑜𝑚𝑒𝑑𝑖𝑜",
+    "formula_display": "𝑀𝑎𝑟𝑔𝑒𝑛 𝑑𝑒 𝑖𝑛𝑡𝑒𝑟𝑚𝑒𝑑𝑖𝑎𝑐𝑖ó𝑛 𝑒𝑠𝑡𝑖𝑚𝑎𝑑𝑜 / 𝑃𝑎𝑡𝑟𝑖𝑚𝑜𝑛𝑖𝑜 𝑝𝑟𝑜𝑚𝑒𝑑𝑖𝑜",
     "components_description": "Ficha Metodológica Nº 37 (Página 159 del documento oficial)"
   },
   {
@@ -631,7 +631,7 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "access": "public",
     "is_live": true,
     "regulatory_threshold": "Referencial de mercado: 5.00% - 9.00%",
-    "formula_display": "𝑀𝑎𝑟𝑔𝑒𝑛 𝑑𝑒 𝑖𝑛𝑡𝑒𝑟𝑚𝑒𝑑𝑖𝑎𝑐𝑖ó𝑛 𝑒𝑠𝑡𝑖𝑚𝑎𝑑𝑜  𝐴𝑐𝑡𝑖𝑣𝑜 𝑝𝑟𝑜𝑚𝑒𝑑𝑖𝑜",
+    "formula_display": "𝑀𝑎𝑟𝑔𝑒𝑛 𝑑𝑒 𝑖𝑛𝑡𝑒𝑟𝑚𝑒𝑑𝑖𝑎𝑐𝑖ó𝑛 𝑒𝑠𝑡𝑖𝑚𝑎𝑑𝑜 / 𝐴𝑐𝑡𝑖𝑣𝑜 𝑝𝑟𝑜𝑚𝑒𝑑𝑖𝑜",
     "components_description": "Ficha Metodológica Nº 38 (Página 163 del documento oficial)"
   },
   {
@@ -845,7 +845,7 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
   {
     "id": "liquidez_inmediata",
     "seps_ficha_number": 52,
-    "name": "Liquidez: Fondos Disponibles sobre Total de",
+    "name": "Liquidez: Fondos Disponibles sobre Total de Depósitos a Corto Plazo",
     "short_name": "Liquidez Inmediata",
     "category": "liquidez",
     "description": "Refleja la Liquidez que posee cada entidad, con el uso de dos cuentas  fundamentales que son la cantidad de fondos disponibles sob re los  depósitos a corto plazo. En la cual se mide la capacidad de r",
@@ -855,13 +855,13 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "access": "public",
     "is_live": true,
     "regulatory_threshold": "Rango normativo SEPS: ≥ 18.00% - 25.00%",
-    "formula_display": "( 𝐹𝑜𝑛𝑑𝑜𝑠 𝑑𝑖𝑠𝑝𝑜𝑛𝑖𝑏𝑙𝑒𝑠𝐷𝑒𝑝𝑜𝑠𝑖𝑡𝑜𝑠 𝑎 𝐶𝑜𝑟𝑡𝑜 𝑃𝑙𝑎𝑧𝑜) ∗ 100",
+    "formula_display": "(𝐹𝑜𝑛𝑑𝑜𝑠 𝐷𝑖𝑠𝑝𝑜𝑛𝑖𝑏𝑙𝑒𝑠 / 𝐷𝑒𝑝ó𝑠𝑖𝑡𝑜𝑠 𝐴 𝐶𝑜𝑟𝑡𝑜 𝑃𝑙𝑎𝑧𝑜) ∗ 100",
     "components_description": "Ficha Metodológica Nº 52 (Página 222 del documento oficial)"
   },
   {
     "id": "seps_53_cartera_improductiva_descubierta",
     "seps_ficha_number": 53,
-    "name": "Cartera Improductiva Descubierta en Relación",
+    "name": "Cartera Improductiva Descubierta en Relación al Patrimonio y Resultados",
     "short_name": "Improd. / Patr. + Res.",
     "category": "capital",
     "description": "Mide la p roporción de cartera que tiene  potencialidad de  incobrabilidad y no convertirse en  un ingreso para la entidad y  posteriormente en un  recurso para acrecentar el patrimonio.",
@@ -871,13 +871,13 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "access": "public",
     "is_live": true,
     "regulatory_threshold": "Referencial prudencial: < 10.00%",
-    "formula_display": "(Total Cartera ImproductivaPatrimonio + Resultados ) ∗ 100",
+    "formula_display": "(𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐼𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 / 𝑃𝑎𝑡𝑟𝑖𝑚𝑜𝑛𝑖𝑜 + 𝑅𝑒𝑠𝑢𝑙𝑡𝑎𝑑𝑜𝑠) ∗ 100",
     "components_description": "Ficha Metodológica Nº 53 (Página 226 del documento oficial)"
   },
   {
     "id": "seps_54_cartera_improductiva_sobre_el_pa",
     "seps_ficha_number": 54,
-    "name": "Cartera Improductiva sobre el Patrimonio de",
+    "name": "Cartera Improductiva sobre el Patrimonio",
     "short_name": "Improd. / Patrimonio",
     "category": "capital",
     "description": "Mide la proporción de cartera que tiene   potencialidad de incobrabilidad y no convertirse en   un ingreso para la entidad y posteriormente en un   recurso para acrecentar el patrimonio.",
@@ -887,13 +887,13 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "access": "public",
     "is_live": true,
     "regulatory_threshold": "Referencial prudencial: < 15.00%",
-    "formula_display": "(Total Cartera ImproductivaPatrimonio ) ∗ 100",
+    "formula_display": "(𝐶𝑎𝑟𝑡𝑒𝑟𝑎 𝐼𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑎 / 𝑃𝑎𝑡𝑟𝑖𝑚𝑜𝑛𝑖𝑜) ∗ 100",
     "components_description": "Ficha Metodológica Nº 54 (Página 232 del documento oficial)"
   },
   {
     "id": "seps_55_fk_patrimonio_resultados_ingreso",
     "seps_ficha_number": 55,
-    "name": "Fk = (patrimonio + Resultados – Ingresos",
+    "name": "FK = (Patrimonio + Resultados – Ingresos Extraordinarios) / Activos Totales",
     "short_name": "Fondo Patrimonial FK",
     "category": "liquidez",
     "description": "Mide el verdadero (al restar los ingresos   extraordinarios) porcentaje de compromiso del   patrimonio para con la entidad.",
@@ -903,14 +903,14 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "access": "public",
     "is_live": true,
     "regulatory_threshold": "Mínimo regulatorio: Superávit (> 0 USD)",
-    "formula_display": "(𝑁ú𝑚𝑒𝑟𝑜 𝑑𝑒 𝑚𝑒𝑠 = 𝐷𝑖𝑐𝑖𝑒𝑚𝑏𝑟𝑒;  𝑒𝑛𝑡𝑜𝑛𝑐𝑒𝑠 =  (𝑃𝑎𝑡𝑟𝑖𝑚𝑜𝑛𝑖𝑜 − 𝑂𝑡𝑟𝑜𝑠 𝐼𝑛𝑔𝑟𝑒𝑠𝑜𝑠𝑇𝑜𝑡𝑎𝑙 𝐴𝑐𝑡𝑖𝑣𝑜 ) ;  𝑐𝑎𝑠𝑜 𝑐𝑜𝑛𝑡𝑟𝑎𝑟𝑖𝑜 = ((𝑃𝑎𝑡𝑟𝑖𝑚𝑜𝑛𝑖𝑜 + 𝑅𝑒𝑠𝑢𝑙𝑡𝑎𝑑𝑜𝑠) − 𝑂𝑡𝑟𝑜𝑠 𝐼𝑛𝑔𝑟𝑒𝑠𝑜𝑠𝑇𝑜𝑡",
+    "formula_display": "(𝑁ú𝑚𝑒𝑟𝑜 𝑑𝑒 𝑚𝑒𝑠 = 𝐷𝑖𝑐𝑖𝑒𝑚𝑏𝑟𝑒; 𝑒𝑛𝑡𝑜𝑛𝑐𝑒𝑠 = ((𝑃𝑎𝑡𝑟𝑖𝑚𝑜𝑛𝑖𝑜 − 𝑂𝑡𝑟𝑜𝑠 𝐼𝑛𝑔𝑟𝑒𝑠𝑜𝑠) / 𝑇𝑜𝑡𝑎𝑙 𝐴𝑐𝑡𝑖𝑣𝑜); 𝑐𝑎𝑠𝑜 𝑐𝑜𝑛𝑡𝑟𝑎𝑟𝑖𝑜 = (((𝑃𝑎𝑡𝑟𝑖𝑚𝑜𝑛𝑖𝑜 + 𝑅𝑒𝑠𝑢𝑙𝑡𝑎𝑑𝑜𝑠) − 𝑂𝑡𝑟𝑜𝑠 𝐼𝑛𝑔𝑟𝑒𝑠𝑜𝑠) / 𝑇𝑜𝑡𝑎𝑙 𝐴𝑐𝑡𝑖𝑣𝑜)) ∗ 100",
     "components_description": "Ficha Metodológica Nº 55 (Página 237 del documento oficial)"
   },
   {
     "id": "seps_56_fi_1_activos_improductivos_activ",
     "seps_ficha_number": 56,
     "name": "Fi = 1 + (activos Improductivos / Activos Totales)",
-    "short_name": "Fi = 1 + (activos Improdu...",
+    "short_name": "Fi = 1 + (activos Improdu…",
     "category": "manejo_administrativo",
     "description": "Mide el cambio relat ivo de la participación de los  activos  improductivos netos que mantiene la  institución en relación a sus  activos totales.",
     "unit": "ratio",
@@ -919,14 +919,14 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "access": "accredited",
     "is_live": true,
     "regulatory_threshold": "Referencial normativo SEPS V3.0",
-    "formula_display": "((1 ∗ 100) +  (Activos Improductivos Netos𝑇𝑜𝑡𝑎𝑙 𝑑𝑒 𝐴𝑐𝑡𝑖𝑣𝑜𝑠 ))",
+    "formula_display": "((1 ∗ 100) + (𝐴𝑐𝑡𝑖𝑣𝑜𝑠 𝐼𝑚𝑝𝑟𝑜𝑑𝑢𝑐𝑡𝑖𝑣𝑜𝑠 𝑁𝑒𝑡𝑜𝑠 / 𝑇𝑜𝑡𝑎𝑙 𝐴𝑐𝑡𝑖𝑣𝑜𝑠))",
     "components_description": "Ficha Metodológica Nº 56 (Página 242 del documento oficial)"
   },
   {
     "id": "seps_57_indice_de_capitalizaci_n_neto_fk",
     "seps_ficha_number": 57,
     "name": "Indice de Capitalización Neto: Fk/fi",
-    "short_name": "Indice de Capitalización ...",
+    "short_name": "Indice de Capitalización …",
     "category": "manejo_administrativo",
     "description": "Mide la relación entre el capital neto y los activos  sujetos a riesgo, es una medición de la solvencia.",
     "unit": "usd",
@@ -958,7 +958,7 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "id": "seps_59_patrimonio_t_cnico_secundario",
     "seps_ficha_number": 59,
     "name": "Patrimonio Técnico Secundario",
-    "short_name": "Patrimonio Técnico Secund...",
+    "short_name": "Patrimonio Técnico Secund…",
     "category": "capital",
     "description": "Es aquel constituido por las cuentas patrimoniales que no forman parte del patrimonio técnico primario.",
     "unit": "usd",
@@ -974,7 +974,7 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "id": "seps_60_patrimonio_t_cnico_constituido",
     "seps_ficha_number": 60,
     "name": "Patrimonio Técnico Constituido",
-    "short_name": "Patrimonio Técnico Consti...",
+    "short_name": "Patrimonio Técnico Consti…",
     "category": "capital",
     "description": "Es el valor patrimonial que dispone la entidad para respaldar las  operaciones actuales y futuras y cubrir pérdidas inesperadas. El PTC  se compone de patrimonio técnico primario y patrimonio técnico",
     "unit": "usd",
@@ -990,7 +990,7 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
     "id": "seps_61_activos_y_contingentes_ponderado",
     "seps_ficha_number": 61,
     "name": "Activos y Contingentes Ponderados por Riesgo",
-    "short_name": "Activos y Contingentes Po...",
+    "short_name": "Activos y Contingentes Po…",
     "category": "capital",
     "description": "Es el resultado que se obtiene de multiplicar las ponderaciones de  acuerdo al nivel de riesgo por el saldo de cada uno de los activos y  operaciones contingentes.",
     "unit": "usd",
@@ -1036,30 +1036,25 @@ export const EXTENDED_CATALOG: CatalogIndicator[] = [
   }
 ];
 
-export const CATEGORY_LABELS: Record<IndicatorCategory, { name: string; icon: string; color: string }> = {
+export const CATEGORY_LABELS: Record<IndicatorCategory, { name: string; color: string }> = {
   calidad_de_activos: {
     name: "Calidad de Activos & Cartera",
-    icon: "ShieldAlert",
     color: "emerald"
   },
   rentabilidad: {
     name: "Rentabilidad & Desempeño",
-    icon: "TrendingUp",
     color: "amber"
   },
   capital: {
     name: "Capital & Solvencia",
-    icon: "Building",
     color: "teal"
   },
   liquidez: {
     name: "Liquidez & Fondos",
-    icon: "Droplets",
     color: "cyan"
   },
   manejo_administrativo: {
     name: "Eficiencia & Gestión",
-    icon: "Settings",
     color: "slate"
   }
 }

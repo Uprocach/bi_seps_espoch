@@ -66,7 +66,7 @@ export const CamelDimensionPanel: React.FC<CamelDimensionPanelProps> = ({ workbe
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
-              <BarChart3 className="w-4 h-4 text-emerald-700" />
+              <BarChart3 className="w-4 h-4 text-emerald-700" aria-hidden="true" />
               <h3 className="text-sm font-bold text-slate-900 capitalize">
                 Dashboard: {activeTab.replace(/_/g, " ")}
               </h3>
@@ -123,12 +123,12 @@ export const CamelDimensionPanel: React.FC<CamelDimensionPanelProps> = ({ workbe
       <div className="space-y-2">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Layers className="w-4 h-4 text-emerald-700" />
+            <Layers className="w-4 h-4 text-emerald-700" aria-hidden="true" />
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700">
               Ratios Estratégicos de la Dimensión (Scorecard Normativo)
             </h4>
           </div>
-          <span className="text-[11px] text-slate-400">
+          <span className="text-[11px] text-slate-500">
             Haz clic en cualquier tarjeta para sincronizar las gráficas y análisis
           </span>
         </div>
@@ -136,7 +136,7 @@ export const CamelDimensionPanel: React.FC<CamelDimensionPanelProps> = ({ workbe
         {isLoadingBenchmark ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
             {[1, 2, 3, 4].map((n) => (
-              <div key={n} className="h-36 bg-slate-100 rounded-xl animate-pulse" />
+              <div key={n} className="h-36 bg-slate-100 rounded-xl animate-pulse motion-reduce:animate-none" aria-hidden="true" />
             ))}
           </div>
         ) : (
@@ -168,8 +168,17 @@ export const CamelDimensionPanel: React.FC<CamelDimensionPanelProps> = ({ workbe
               return (
                 <Card
                   key={ind.indicator_id}
+                  role="button"
+                  tabIndex={0}
+                  aria-pressed={isSelected}
                   onClick={() => setActiveChartIndicator(ind.indicator_id)}
-                  className={`cursor-pointer transition-all hover:shadow-md border text-left ${
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault()
+                      setActiveChartIndicator(ind.indicator_id)
+                    }
+                  }}
+                  className={`cursor-pointer transition-[box-shadow,border-color] hover:shadow-md border text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 ${
                     isSelected
                       ? "ring-2 ring-emerald-600 border-emerald-500 bg-emerald-50/40 shadow-xs"
                       : "border-slate-200/80 hover:border-slate-300 bg-white"
@@ -183,11 +192,11 @@ export const CamelDimensionPanel: React.FC<CamelDimensionPanelProps> = ({ workbe
                       <span className="text-[10px] font-medium text-slate-500 flex items-center gap-1">
                         {ind.polarity === "lower_is_better" ? (
                           <span className="text-emerald-700 font-semibold flex items-center gap-0.5">
-                            <ArrowDownRight className="w-3 h-3" /> Menor es Mejor
+                            <ArrowDownRight className="w-3 h-3" aria-hidden="true" /> Menor es Mejor
                           </span>
                         ) : (
                           <span className="text-emerald-700 font-semibold flex items-center gap-0.5">
-                            <ArrowUpRight className="w-3 h-3" /> Mayor es Mejor
+                            <ArrowUpRight className="w-3 h-3" aria-hidden="true" /> Mayor es Mejor
                           </span>
                         )}
                       </span>
@@ -203,13 +212,13 @@ export const CamelDimensionPanel: React.FC<CamelDimensionPanelProps> = ({ workbe
                     </div>
 
                     <div className="flex items-baseline justify-between pt-1">
-                      <span className="text-2xl font-bold font-mono tracking-tight text-slate-900">
+                      <span className="text-2xl font-bold font-mono tracking-tight text-slate-900 tabular-nums">
                         {formatIndicatorValue(displayVal, ind.unit)}
                       </span>
                       <TrafficLightBadge evalItem={displayEval} value={displayVal} unit={ind.unit} size="sm" />
                     </div>
 
-                    <div className="pt-2 border-t border-slate-100 space-y-1 text-[11px] font-mono text-slate-500">
+                    <div className="pt-2 border-t border-slate-100 space-y-1 text-[11px] font-mono text-slate-500 tabular-nums">
                       <div className="flex items-center justify-between">
                         <span>
                           Base Seg 1 (
@@ -272,19 +281,20 @@ export const CamelDimensionPanel: React.FC<CamelDimensionPanelProps> = ({ workbe
         <div className="lg:col-span-2 p-5 bg-white border border-slate-200/80 rounded-xl shadow-xs space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-emerald-700" />
+              <TrendingUp className="w-4 h-4 text-emerald-700" aria-hidden="true" />
               <div>
                 <h4 className="text-sm font-bold text-slate-900">Evolución Temporal del Ratio</h4>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[11px] text-slate-500">
                   Trayectoria histórica de las cooperativas vs líneas base
                 </p>
               </div>
             </div>
 
             <select
+              aria-label="Indicador a graficar"
               value={activeChartIndicator}
               onChange={(e) => setActiveChartIndicator(e.target.value)}
-              className="text-xs bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 text-slate-800 focus:outline-none focus:ring-1 focus:ring-emerald-600 max-w-xs font-medium"
+              className="text-xs bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-1 max-w-xs font-medium"
             >
               {benchmarkData?.indicators?.map((ind) => (
                 <option key={ind.indicator_id} value={ind.indicator_id}>
@@ -297,12 +307,12 @@ export const CamelDimensionPanel: React.FC<CamelDimensionPanelProps> = ({ workbe
 
           <div className="h-72 w-full">
             {isLoadingBenchmark ? (
-              <div className="h-full flex items-center justify-center text-slate-400 text-xs">
-                <Loader2 className="w-6 h-6 animate-spin text-emerald-700 mr-2" />
-                Cargando series históricas...
+              <div className="h-full flex items-center justify-center text-slate-500 text-xs">
+                <Loader2 className="w-6 h-6 animate-spin text-emerald-700 mr-2" aria-hidden="true" />
+                Cargando series históricas…
               </div>
             ) : chartSeriesData.length === 0 ? (
-              <div className="h-full flex items-center justify-center text-slate-400 text-xs">
+              <div className="h-full flex items-center justify-center text-slate-500 text-xs">
                 Sin datos temporales para el rango seleccionado.
               </div>
             ) : (
@@ -370,21 +380,21 @@ export const CamelDimensionPanel: React.FC<CamelDimensionPanelProps> = ({ workbe
 
         <div className="p-5 bg-white border border-slate-200/80 rounded-xl shadow-xs space-y-4">
           <div className="flex items-center gap-2">
-            <BarChart3 className="w-4 h-4 text-emerald-700" />
+            <BarChart3 className="w-4 h-4 text-emerald-700" aria-hidden="true" />
             <div>
               <h4 className="text-sm font-bold text-slate-900">Contraste Transversal</h4>
-              <p className="text-[11px] text-slate-400">Corte: {toPeriod}</p>
+              <p className="text-[11px] text-slate-500 tabular-nums">Corte: {toPeriod}</p>
             </div>
           </div>
 
           <div className="h-72 w-full">
             {isLoadingBenchmark ? (
-              <div className="h-full flex items-center justify-center text-slate-400 text-xs">
-                <Loader2 className="w-6 h-6 animate-spin text-emerald-700 mr-2" />
-                Cargando comparativa...
+              <div className="h-full flex items-center justify-center text-slate-500 text-xs">
+                <Loader2 className="w-6 h-6 animate-spin text-emerald-700 mr-2" aria-hidden="true" />
+                Cargando comparativa…
               </div>
             ) : barComparisonData.length === 0 ? (
-              <div className="h-full flex items-center justify-center text-slate-400 text-xs">
+              <div className="h-full flex items-center justify-center text-slate-500 text-xs">
                 Sin datos en el corte seleccionado.
               </div>
             ) : (
@@ -433,26 +443,30 @@ export const CamelDimensionPanel: React.FC<CamelDimensionPanelProps> = ({ workbe
       <div className="bg-white border border-slate-200/80 rounded-xl shadow-xs overflow-hidden">
         <div className="p-4 border-b border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <Scale className="w-4 h-4 text-emerald-700" />
+            <Scale className="w-4 h-4 text-emerald-700" aria-hidden="true" />
             <h4 className="text-sm font-bold text-slate-900">
               Matriz Normativa CAMEL ({dimensionIndicators.length} Ratios)
             </h4>
             {isFetchingBenchmark && (
               <span className="flex items-center gap-1 text-[11px] text-emerald-700 font-medium">
-                <Loader2 className="w-3 h-3 animate-spin" />
-                Actualizando...
+                <Loader2 className="w-3 h-3 animate-spin" aria-hidden="true" />
+                Actualizando…
               </span>
             )}
           </div>
 
           <div className="relative max-w-xs w-full">
-            <Search className="absolute left-2.5 top-2 w-3.5 h-3.5 text-slate-400" />
+            <label htmlFor="dimension-ratio-filter" className="sr-only">
+              Filtrar ratio por nombre o ficha
+            </label>
+            <Search className="absolute left-2.5 top-2 w-3.5 h-3.5 text-slate-500" aria-hidden="true" />
             <input
-              type="text"
-              placeholder="Filtrar ratio por nombre o ficha..."
+              id="dimension-ratio-filter"
+              type="search"
+              placeholder="Filtrar ratio por nombre o ficha…"
               value={dimensionFilterText}
               onChange={(e) => setDimensionFilterText(e.target.value)}
-              className="w-full pl-8 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-emerald-600 font-medium"
+              className="w-full pl-8 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-1 font-medium"
             />
           </div>
         </div>
@@ -483,7 +497,7 @@ export const CamelDimensionPanel: React.FC<CamelDimensionPanelProps> = ({ workbe
                       <div className="font-bold text-slate-900 text-xs" title={ent.razon_social}>
                         {cleanName}
                       </div>
-                      <div className="text-[10px] text-slate-400 font-mono font-normal">
+                      <div className="text-[10px] text-slate-500 font-mono font-normal tabular-nums">
                         RUC: {ent.ruc.slice(0, 10)}
                       </div>
                     </th>
@@ -495,9 +509,9 @@ export const CamelDimensionPanel: React.FC<CamelDimensionPanelProps> = ({ workbe
             <tbody className="divide-y divide-slate-100">
               {isLoadingBenchmark ? (
                 <tr>
-                  <td colSpan={6 + selectedRucs.length} className="py-12 text-center text-slate-400">
-                    <Loader2 className="w-6 h-6 animate-spin mx-auto text-emerald-700 mb-2" />
-                    Consultando microdatos DuckDB vectorizados...
+                  <td colSpan={6 + selectedRucs.length} className="py-12 text-center text-slate-500">
+                    <Loader2 className="w-6 h-6 animate-spin mx-auto text-emerald-700 mb-2" aria-hidden="true" />
+                    Consultando microdatos DuckDB vectorizados…
                   </td>
                 </tr>
               ) : benchmarkError ? (
@@ -509,7 +523,7 @@ export const CamelDimensionPanel: React.FC<CamelDimensionPanelProps> = ({ workbe
                 </tr>
               ) : dimensionIndicators.length === 0 ? (
                 <tr>
-                  <td colSpan={6 + selectedRucs.length} className="py-8 text-center text-slate-400">
+                  <td colSpan={6 + selectedRucs.length} className="py-8 text-center text-slate-500">
                     No hay indicadores que coincidan con la búsqueda.
                   </td>
                 </tr>
@@ -523,13 +537,14 @@ export const CamelDimensionPanel: React.FC<CamelDimensionPanelProps> = ({ workbe
                         isRowActive ? "bg-emerald-50/30" : ""
                       }`}
                     >
-                      <td className="py-2.5 px-3 text-center font-mono text-slate-500">
+                      <td className="py-2.5 px-3 text-center font-mono text-slate-500 tabular-nums">
                         {row.seps_ficha_number ?? "-"}
                       </td>
                       <td className="py-2.5 px-3 font-medium text-slate-900">
                         <button
+                          type="button"
                           onClick={() => setActiveChartIndicator(row.indicator_id)}
-                          className="text-left hover:text-emerald-700 transition-colors underline-offset-2 hover:underline"
+                          className="text-left hover:text-emerald-700 transition-colors underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-1 rounded"
                           title="Ver evolución temporal en las gráficas"
                         >
                           {row.indicator_name}
@@ -539,19 +554,19 @@ export const CamelDimensionPanel: React.FC<CamelDimensionPanelProps> = ({ workbe
                         <span className="text-[10px] text-slate-500 flex items-center gap-1">
                           {row.polarity === "lower_is_better" ? (
                             <span className="text-emerald-700 font-medium flex items-center gap-0.5">
-                              <ArrowDownRight className="w-3 h-3" /> Menor
+                              <ArrowDownRight className="w-3 h-3" aria-hidden="true" /> Menor
                             </span>
                           ) : (
                             <span className="text-emerald-700 font-medium flex items-center gap-0.5">
-                              <ArrowUpRight className="w-3 h-3" /> Mayor
+                              <ArrowUpRight className="w-3 h-3" aria-hidden="true" /> Mayor
                             </span>
                           )}
                         </span>
                       </td>
-                      <td className="py-2.5 px-3 text-right font-mono text-slate-600">
+                      <td className="py-2.5 px-3 text-right font-mono text-slate-600 tabular-nums">
                         {formatIndicatorValue(row.segment1_baseline, row.unit)}
                       </td>
-                      <td className="py-2.5 px-3 text-right font-mono text-slate-600">
+                      <td className="py-2.5 px-3 text-right font-mono text-slate-600 tabular-nums">
                         {formatIndicatorValue(row.country_baseline, row.unit)}
                       </td>
 
@@ -576,7 +591,7 @@ export const CamelDimensionPanel: React.FC<CamelDimensionPanelProps> = ({ workbe
                               : "border-slate-200 text-slate-600 hover:border-emerald-500 hover:text-emerald-700"
                           }`}
                         >
-                          <TrendingUp className="w-3 h-3" />
+                          <TrendingUp className="w-3 h-3" aria-hidden="true" />
                           <span>{isRowActive ? "Activo" : "Ver"}</span>
                         </Button>
                       </td>

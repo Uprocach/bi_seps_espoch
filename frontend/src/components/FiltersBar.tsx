@@ -1,5 +1,5 @@
 import React from "react"
-import { Filter, Layers, Globe, Building } from "lucide-react"
+import { Layers, Globe, Building } from "lucide-react"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Badge } from "@/components/ui/badge"
 import type { Segment, Province, AggregationLevel, SegmentCode } from "@/services/httpClient"
@@ -41,18 +41,18 @@ export const FiltersBar: React.FC<FiltersBarProps> = ({
       {/* Selector de Nivel */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 w-full lg:w-auto">
         <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
-          <Layers className="h-3.5 w-3.5 text-emerald-700" /> Nivel:
+          <Layers className="h-3.5 w-3.5 text-emerald-700" aria-hidden="true" /> Nivel:
         </span>
         <Tabs value={level} onValueChange={(v) => onLevelChange(v as AggregationLevel)} className="w-full sm:w-auto">
-          <TabsList className="grid grid-cols-3 w-full sm:w-auto h-8 bg-slate-100 p-0.5">
+          <TabsList className="grid grid-cols-3 w-full sm:w-auto h-9 bg-slate-100 p-0.5">
             <TabsTrigger value="country" className="text-xs px-3 py-1 flex items-center gap-1">
-              <Globe className="h-3 w-3" /> Sistema
+              <Globe className="h-3 w-3" aria-hidden="true" /> Sistema
             </TabsTrigger>
             <TabsTrigger value="segment" className="text-xs px-3 py-1 flex items-center gap-1">
-              <Layers className="h-3 w-3" /> Segmentos
+              <Layers className="h-3 w-3" aria-hidden="true" /> Segmentos
             </TabsTrigger>
             <TabsTrigger value="entity" className="text-xs px-3 py-1 flex items-center gap-1">
-              <Building className="h-3 w-3" /> Cooperativas
+              <Building className="h-3 w-3" aria-hidden="true" /> Cooperativas
             </TabsTrigger>
           </TabsList>
         </Tabs>
@@ -70,7 +70,8 @@ export const FiltersBar: React.FC<FiltersBarProps> = ({
                   key={s.code}
                   type="button"
                   onClick={() => onToggleSegment(s.code)}
-                  className={`text-xs px-2.5 py-1 rounded-md border font-medium transition-colors inline-flex items-center gap-1.5 ${
+                  aria-pressed={isChecked}
+                  className={`text-xs px-2.5 py-1.5 rounded-md border font-medium transition-colors inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-1 ${
                     isChecked
                       ? "bg-emerald-700 text-white border-emerald-700 shadow-sm"
                       : "bg-white text-slate-600 border-slate-200 hover:border-slate-300 hover:bg-slate-50"
@@ -101,7 +102,7 @@ export const FiltersBar: React.FC<FiltersBarProps> = ({
             id="province-select"
             value={selectedProvince}
             onChange={(e) => onProvinceChange(e.target.value)}
-            className="text-xs h-8 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-slate-800 shadow-sm focus:outline-none focus:ring-1 focus:ring-emerald-600"
+            className="text-xs h-9 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-slate-800 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-1"
           >
             <option value="">Todas ({provinces.length})</option>
             {provinces.map((p) => (
@@ -117,9 +118,10 @@ export const FiltersBar: React.FC<FiltersBarProps> = ({
           <label htmlFor="period-from" className="text-xs text-slate-500 font-medium">Periodo:</label>
           <select
             id="period-from"
+            aria-label="Periodo inicial"
             value={fromPeriod}
             onChange={(e) => onFromChange(e.target.value)}
-            className="text-xs h-8 rounded-lg border border-slate-200 bg-white px-2 py-1 text-slate-800 shadow-sm focus:outline-none focus:ring-1 focus:ring-emerald-600"
+            className="text-xs h-9 rounded-lg border border-slate-200 bg-white px-2 py-1 text-slate-800 shadow-sm tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-1"
           >
             {periods.map((p) => (
               <option key={`from-${p}`} value={p}>
@@ -127,12 +129,13 @@ export const FiltersBar: React.FC<FiltersBarProps> = ({
               </option>
             ))}
           </select>
-          <span className="text-xs text-slate-400 font-medium">-</span>
+          <span className="text-xs text-slate-500 font-medium" aria-hidden="true">–</span>
           <select
             id="period-to"
+            aria-label="Periodo final"
             value={toPeriod}
             onChange={(e) => onToChange(e.target.value)}
-            className="text-xs h-8 rounded-lg border border-slate-200 bg-white px-2 py-1 text-slate-800 shadow-sm focus:outline-none focus:ring-1 focus:ring-emerald-600"
+            className="text-xs h-9 rounded-lg border border-slate-200 bg-white px-2 py-1 text-slate-800 shadow-sm tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-1"
           >
             {periods.map((p) => (
               <option key={`to-${p}`} value={p}>

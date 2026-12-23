@@ -53,11 +53,11 @@ export const TrafficLightBadge: React.FC<TrafficLightBadgeProps> = ({
   return (
     <div className="group relative inline-flex items-center">
       <span
-        className={`inline-flex items-center gap-1.5 rounded-md font-semibold border shadow-xs transition-all cursor-help ${
+        className={`inline-flex items-center gap-1.5 rounded-md font-semibold border shadow-xs transition-colors cursor-help tabular-nums ${
           size === "md" ? "px-3 py-1.5 text-xs" : "px-2.5 py-1 text-xs"
         } ${badgeClasses}`}
       >
-        <Icon className="w-3.5 h-3.5 flex-shrink-0" />
+        <Icon className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
         <span>{formattedValue}</span>
         {size === "md" && (
           <span className="text-[10px] uppercase font-bold tracking-wider ml-1 opacity-80">

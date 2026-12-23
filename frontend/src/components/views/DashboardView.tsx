@@ -1,12 +1,5 @@
 import React from "react"
-import {
-  ShieldAlert,
-  TrendingUp,
-  Building,
-  Droplets,
-  Settings,
-  Layers
-} from "lucide-react"
+import { Layers } from "lucide-react"
 import { KPICards } from "@/components/KPICards"
 import { FiltersBar } from "@/components/FiltersBar"
 import { TimeSeriesChart } from "@/components/TimeSeriesChart"
@@ -25,6 +18,7 @@ import {
   CAMEL_DIMENSIONS,
   type IndicatorCategory
 } from "@/data/extendedCatalog"
+import { CAMEL_DIMENSION_ICONS } from "@/lib/camelDimensions"
 import { useDashboardStore } from "@/store/useDashboardStore"
 import { useAuthStore } from "@/store/useAuthStore"
 import {
@@ -152,44 +146,30 @@ export const DashboardView: React.FC<DashboardViewProps> = (props) => {
     return result
   }, [metadata?.periods])
 
-  const getDimensionIcon = (id: IndicatorCategory) => {
-    switch (id) {
-      case "calidad_de_activos":
-        return ShieldAlert
-      case "rentabilidad":
-        return TrendingUp
-      case "capital":
-        return Building
-      case "liquidez":
-        return Droplets
-      case "manejo_administrativo":
-        return Settings
-      default:
-        return Layers
-    }
-  }
-
-  const DimIcon = currentDimMeta ? getDimensionIcon(currentDimMeta.id) : Layers
+  const DimIcon = currentDimMeta ? CAMEL_DIMENSION_ICONS[currentDimMeta.id] : Layers
 
   return (
     <div className="space-y-5 w-full">
-      {/* CABECERA MINIMALISTA SI HAY UNA DIMENSIÓN SELECCIONADA */}
+      {/* FRANJA DE CONTEXTO DE LA DIMENSIÓN (el título único vive en TopBar) */}
       {selectedDimension !== "all" && currentDimMeta && (
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200/80">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <span className="p-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs">
-                <DimIcon className="h-4 w-4" />
+        <div className="flex items-start gap-3 rounded-xl border border-emerald-200/80 bg-emerald-50/40 px-4 py-3">
+          <span className="p-1.5 rounded-lg bg-white text-emerald-800 border border-emerald-200/80 shadow-2xs shrink-0">
+            <DimIcon className="h-4 w-4" aria-hidden="true" />
+          </span>
+          <div className="min-w-0 space-y-0.5">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span className="text-xs font-bold uppercase tracking-wider text-emerald-900">
+                Dimensión
               </span>
-              <h2 className="text-base sm:text-lg font-bold font-serif tracking-tight text-slate-900">
-                Dashboard: {currentDimMeta.name}
-              </h2>
               <Badge variant="mint" className="text-[10px] uppercase font-bold">
                 {currentDimMeta.badge}
               </Badge>
+              <span className="font-mono text-[11px] text-emerald-700">
+                {currentDimMeta.normativeFocus}
+              </span>
             </div>
-            <p className="text-xs text-slate-500 leading-relaxed max-w-4xl">
-              {currentDimMeta.description} <span className="text-slate-300 mx-1">•</span> <span className="font-mono text-[11px] text-emerald-700">{currentDimMeta.normativeFocus}</span>
+            <p className="text-xs text-slate-600 leading-relaxed max-w-4xl">
+              {currentDimMeta.description}
             </p>
           </div>
         </div>
@@ -235,8 +215,8 @@ export const DashboardView: React.FC<DashboardViewProps> = (props) => {
           <CardHeader className="py-4 px-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="space-y-0.5">
-                <CardTitle className="text-sm font-semibold text-slate-800 flex items-center gap-2 font-serif">
-                  <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                <CardTitle className="text-sm font-semibold text-slate-800 flex items-center gap-2">
+                  <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse motion-reduce:animate-none" aria-hidden="true" />
                   Visualización de Estadísticas Sectoriales Abiertas
                 </CardTitle>
                 <CardDescription className="text-xs text-slate-500">
@@ -249,7 +229,7 @@ export const DashboardView: React.FC<DashboardViewProps> = (props) => {
                 onClick={onUnlockAccredited}
                 className="shrink-0 text-xs border-emerald-600/40 text-emerald-800 hover:bg-emerald-50/80 font-medium"
               >
-                Acceso Institucional
+                Iniciar Sesión
               </Button>
             </div>
           </CardHeader>
@@ -259,8 +239,8 @@ export const DashboardView: React.FC<DashboardViewProps> = (props) => {
           <CardHeader className="py-4 px-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="space-y-0.5">
-                <CardTitle className="text-sm font-semibold text-emerald-950 flex items-center gap-2 font-serif">
-                  <span className="h-2 w-2 rounded-full bg-emerald-600" />
+                <CardTitle className="text-sm font-semibold text-emerald-950 flex items-center gap-2">
+                  <span className="h-2 w-2 rounded-full bg-emerald-600" aria-hidden="true" />
                   Sesión Institucional Activa • Supervisión Acreditada
                 </CardTitle>
                 <CardDescription className="text-xs text-emerald-800/80">

@@ -85,7 +85,7 @@ const AppContent: React.FC = () => {
 
       {/* Área Principal de Contenido */}
       <div
-        className={`flex-1 flex flex-col min-w-0 min-h-screen overflow-x-hidden transition-all duration-300 ease-in-out ${
+        className={`flex-1 flex flex-col min-w-0 min-h-screen overflow-x-hidden transition-[padding] duration-300 ease-in-out ${
           store.isSidebarCollapsed ? "lg:pl-20" : "lg:pl-72"
         }`}
       >
@@ -148,7 +148,7 @@ const AppContent: React.FC = () => {
               <span>•</span>
               <span>Motor Analítico DuckDB & Gobernanza RBAC</span>
             </div>
-            <div className="font-mono text-[11px] text-slate-400">
+            <div className="font-mono text-[11px] text-slate-500">
               Dirección de Investigación ESPOCH • Fichas Metodológicas SEPS V3.0
             </div>
           </div>

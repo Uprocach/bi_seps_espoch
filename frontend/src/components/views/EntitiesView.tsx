@@ -66,12 +66,12 @@ export const EntitiesView: React.FC<EntitiesViewProps> = (props) => {
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <span className="p-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs">
-              <Building2 className="h-4 w-4" />
+              <Building2 className="h-4 w-4" aria-hidden="true" />
             </span>
-            <h2 className="text-base sm:text-lg font-bold font-serif tracking-tight text-slate-900">
+            <h2 className="text-base sm:text-lg font-bold tracking-tight text-slate-900">
               Padrón de Cooperativas Supervisadas
             </h2>
-            <Badge variant="mint" className="text-[10px] font-mono">
+            <Badge variant="mint" className="text-[11px] font-mono">
               SEPS
             </Badge>
           </div>
@@ -96,9 +96,9 @@ export const EntitiesView: React.FC<EntitiesViewProps> = (props) => {
       {selectedRucs.length > 0 && (
         <Card className="border-emerald-200/80 bg-emerald-50/20 shadow-xs">
           <CardContent className="py-3 px-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-emerald-600 animate-pulse" />
-              <span className="text-xs font-semibold text-emerald-950 font-serif">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-emerald-600 animate-pulse motion-reduce:animate-none" aria-hidden="true" />
+              <span className="text-xs font-semibold text-emerald-950">
                 {selectedRucs.length} cooperativa{selectedRucs.length > 1 ? "s" : ""} seleccionada{selectedRucs.length > 1 ? "s" : ""} para análisis
               </span>
               <span className="text-xs text-emerald-800/80 font-mono text-[11px]">
@@ -119,7 +119,7 @@ export const EntitiesView: React.FC<EntitiesViewProps> = (props) => {
                 onClick={onNavigateToBenchmarking}
                 className="text-xs bg-emerald-700 hover:bg-emerald-800 text-white font-medium shadow-2xs"
               >
-                <Scale className="h-3.5 w-3.5 mr-1" />
+                <Scale className="h-3.5 w-3.5 mr-1" aria-hidden="true" />
                 Diagnóstico CAMEL
               </Button>
             </div>

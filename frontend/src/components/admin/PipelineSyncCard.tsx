@@ -70,7 +70,7 @@ export const PipelineSyncCard: React.FC = () => {
         type: "info",
         text: dryRun
           ? data.message
-          : "Sincronización desatendida iniciada en segundo plano. Monitoreando progreso..."
+          : "Sincronización desatendida iniciada en segundo plano. Monitoreando progreso…"
       })
       if (!dryRun) {
         setPollingEnabled(true)
@@ -97,9 +97,9 @@ export const PipelineSyncCard: React.FC = () => {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-slate-100 pb-4 dark:border-slate-800">
         <div>
           <div className="flex items-center gap-2">
-            <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse motion-reduce:animate-none" aria-hidden="true" />
             <h2 className="text-base font-semibold text-slate-900 dark:text-white flex items-center gap-2">
-              <Globe className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+              <Globe className="h-4 w-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
               Sincronización Web Oficial SEPS & Pipeline Zero-Downtime
             </h2>
           </div>
@@ -134,11 +134,11 @@ export const PipelineSyncCard: React.FC = () => {
             className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-emerald-500 disabled:opacity-50 transition-colors"
           >
             {isSyncing || isTriggering ? (
-              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
             ) : (
-              <RefreshCw className="h-3.5 w-3.5" />
+              <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
             )}
-            {isSyncing ? "Sincronizando..." : "Sincronizar con Portal SEPS"}
+            {isSyncing ? "Sincronizando…" : "Sincronizar con Portal SEPS"}
           </button>
         </div>
       </div>
@@ -149,7 +149,7 @@ export const PipelineSyncCard: React.FC = () => {
         <div className="rounded-lg border border-slate-200/80 bg-slate-50/60 p-3.5 dark:border-slate-800 dark:bg-slate-800/40">
           <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
             <span className="flex items-center gap-1.5 font-medium">
-              <Database className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+              <Database className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" aria-hidden="true" />
               Corte en Producción Activo
             </span>
             <span className="inline-flex items-center rounded-full bg-blue-50 px-2 py-0.5 text-[10px] font-medium text-blue-700 dark:bg-blue-950 dark:text-blue-300">
@@ -157,12 +157,12 @@ export const PipelineSyncCard: React.FC = () => {
             </span>
           </div>
           <div className="mt-2 text-lg font-bold text-slate-900 dark:text-white">
-            {pipelineStatus?.latest_period || "Consultando..."}
+            {pipelineStatus?.latest_period || "Consultando…"}
           </div>
-          <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+          <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
             {pipelineStatus?.periods_count
               ? `${pipelineStatus.periods_count} periodos mensuales (${pipelineStatus.entities_count} entidades)`
-              : "Verificando Data Mart..."}
+              : "Verificando Data Mart…"}
           </div>
         </div>
 
@@ -170,18 +170,18 @@ export const PipelineSyncCard: React.FC = () => {
         <div className="rounded-lg border border-slate-200/80 bg-slate-50/60 p-3.5 dark:border-slate-800 dark:bg-slate-800/40">
           <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
             <span className="flex items-center gap-1.5 font-medium">
-              <Globe className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+              <Globe className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
               Portal Web SEPS
             </span>
             <span className="inline-flex items-center rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-medium text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
               Conectado
             </span>
           </div>
-          <div className="mt-2 text-lg font-bold text-slate-900 dark:text-white">
+          <div className="mt-2 text-lg font-bold text-slate-900 dark:text-white tabular-nums">
             {syncStatus?.detected_period || "2026-08"}
           </div>
-          <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1">
-            <Clock className="h-3 w-3" />
+          <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1 tabular-nums">
+            <Clock className="h-3 w-3" aria-hidden="true" />
             {syncStatus?.last_sync_timestamp
               ? new Date(syncStatus.last_sync_timestamp).toLocaleString("es-EC")
               : "Pendiente de verificación"}
@@ -192,7 +192,7 @@ export const PipelineSyncCard: React.FC = () => {
         <div className="rounded-lg border border-slate-200/80 bg-slate-50/60 p-3.5 dark:border-slate-800 dark:bg-slate-800/40">
           <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
             <span className="flex items-center gap-1.5 font-medium">
-              <ShieldCheck className="h-3.5 w-3.5 text-purple-600 dark:text-purple-400" />
+              <ShieldCheck className="h-3.5 w-3.5 text-purple-600 dark:text-purple-400" aria-hidden="true" />
               Validación Gatekeeper
             </span>
             <span className="inline-flex items-center rounded-full bg-purple-50 px-2 py-0.5 text-[10px] font-medium text-purple-700 dark:bg-purple-950 dark:text-purple-300">
@@ -202,12 +202,12 @@ export const PipelineSyncCard: React.FC = () => {
           <div className="mt-2 text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
             {pipelineStatus?.staging_ready ? (
               <>
-                <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                <CheckCircle2 className="h-4 w-4 text-emerald-600" aria-hidden="true" />
                 Staging Preparado
               </>
             ) : (
               <>
-                <Layers className="h-4 w-4 text-slate-400" />
+                <Layers className="h-4 w-4 text-slate-500" aria-hidden="true" />
                 Listo para Ingesta
               </>
             )}
@@ -223,14 +223,14 @@ export const PipelineSyncCard: React.FC = () => {
         <div className="mt-4 rounded-lg border border-blue-200 bg-blue-50/60 p-3.5 dark:border-blue-900/50 dark:bg-blue-950/20">
           <div className="flex items-center justify-between text-xs font-medium text-blue-900 dark:text-blue-200 mb-1.5">
             <span className="flex items-center gap-2">
-              <Loader2 className="h-3.5 w-3.5 animate-spin text-blue-600 dark:text-blue-400" />
-              {syncStatus?.message || "Procesando tarea de sincronización..."}
+              <Loader2 className="h-3.5 w-3.5 animate-spin text-blue-600 dark:text-blue-400" aria-hidden="true" />
+              {syncStatus?.message || "Procesando tarea de sincronización…"}
             </span>
-            <span className="font-mono">{syncStatus?.progress_percent || 0}%</span>
+            <span className="font-mono tabular-nums">{syncStatus?.progress_percent || 0}%</span>
           </div>
           <div className="h-2 w-full rounded-full bg-blue-200 dark:bg-blue-900/60 overflow-hidden">
             <div
-              className="h-full rounded-full bg-blue-600 transition-all duration-500 ease-out"
+              className="h-full rounded-full bg-blue-600 transition-[width] duration-500 ease-out"
               style={{ width: `${syncStatus?.progress_percent || 0}%` }}
             />
           </div>
@@ -248,9 +248,9 @@ export const PipelineSyncCard: React.FC = () => {
               : "border-slate-200 bg-slate-50 text-slate-800 dark:border-slate-800 dark:bg-slate-800/40 dark:text-slate-300"
           }`}
         >
-          {actionFeedback.type === "success" && <CheckCircle2 className="h-4 w-4 shrink-0" />}
-          {actionFeedback.type === "error" && <AlertCircle className="h-4 w-4 shrink-0" />}
-          {actionFeedback.type === "info" && <ArrowRight className="h-4 w-4 shrink-0" />}
+          {actionFeedback.type === "success" && <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />}
+          {actionFeedback.type === "error" && <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />}
+          {actionFeedback.type === "info" && <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />}
           <span>{actionFeedback.text}</span>
         </div>
       )}

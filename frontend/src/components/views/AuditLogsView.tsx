@@ -136,7 +136,7 @@ export const AuditLogsView: React.FC = () => {
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
         <div>
           <div className="flex items-center gap-2">
-            <ShieldCheck className="h-6 w-6 text-emerald-600 dark:text-emerald-400" />
+            <ShieldCheck className="h-6 w-6 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
             <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
               Bitácora de Auditoría Forense
             </h1>
@@ -157,7 +157,7 @@ export const AuditLogsView: React.FC = () => {
             disabled={loading}
             className="flex items-center gap-1.5"
           >
-            <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
+            <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} aria-hidden="true" />
             Actualizar
           </Button>
         </div>
@@ -167,14 +167,15 @@ export const AuditLogsView: React.FC = () => {
       <form onSubmit={handleSearchSubmit} className="bg-slate-50 dark:bg-slate-900/60 p-4 rounded-xl border border-slate-200 dark:border-slate-800 grid grid-cols-1 md:grid-cols-4 gap-4">
         {/* Filtro Usuario */}
         <div>
-          <label className="text-xs font-semibold text-slate-600 dark:text-slate-400 block mb-1.5">
+          <label htmlFor="audit-user-filter" className="text-xs font-semibold text-slate-600 dark:text-slate-400 block mb-1.5">
             Usuario
           </label>
           <div className="relative">
-            <User className="h-4 w-4 absolute left-3 top-2.5 text-slate-400" />
+            <User className="h-4 w-4 absolute left-3 top-2.5 text-slate-500" aria-hidden="true" />
             <input
-              type="text"
-              placeholder="Buscar por usuario..."
+              id="audit-user-filter"
+              type="search"
+              placeholder="Buscar por usuario…"
               value={userInput}
               onChange={(e) => setUserInput(e.target.value)}
               className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -184,12 +185,13 @@ export const AuditLogsView: React.FC = () => {
 
         {/* Filtro Acción */}
         <div>
-          <label className="text-xs font-semibold text-slate-600 dark:text-slate-400 block mb-1.5">
+          <label htmlFor="audit-action-filter" className="text-xs font-semibold text-slate-600 dark:text-slate-400 block mb-1.5">
             Acción / Categoría
           </label>
           <div className="relative">
-            <Activity className="h-4 w-4 absolute left-3 top-2.5 text-slate-400" />
+            <Activity className="h-4 w-4 absolute left-3 top-2.5 text-slate-500" aria-hidden="true" />
             <select
+              id="audit-action-filter"
               value={actionInput}
               onChange={(e) => {
                 setActionInput(e.target.value)
@@ -213,12 +215,13 @@ export const AuditLogsView: React.FC = () => {
 
         {/* Rango de Fechas */}
         <div>
-          <label className="text-xs font-semibold text-slate-600 dark:text-slate-400 block mb-1.5">
+          <label htmlFor="audit-start-date" className="text-xs font-semibold text-slate-600 dark:text-slate-400 block mb-1.5">
             Desde
           </label>
           <div className="relative">
-            <Calendar className="h-4 w-4 absolute left-3 top-2.5 text-slate-400" />
+            <Calendar className="h-4 w-4 absolute left-3 top-2.5 text-slate-500" aria-hidden="true" />
             <input
+              id="audit-start-date"
               type="date"
               value={startDate}
               onChange={(e) => setStartDate(e.target.value)}
@@ -228,24 +231,38 @@ export const AuditLogsView: React.FC = () => {
         </div>
 
         <div>
-          <label className="text-xs font-semibold text-slate-600 dark:text-slate-400 block mb-1.5">
+          <label htmlFor="audit-end-date" className="text-xs font-semibold text-slate-600 dark:text-slate-400 block mb-1.5">
             Hasta
           </label>
           <div className="flex gap-2">
             <div className="relative flex-1">
-              <Calendar className="h-4 w-4 absolute left-3 top-2.5 text-slate-400" />
+              <Calendar className="h-4 w-4 absolute left-3 top-2.5 text-slate-500" aria-hidden="true" />
               <input
+                id="audit-end-date"
                 type="date"
                 value={endDate}
                 onChange={(e) => setEndDate(e.target.value)}
                 className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
-            <Button type="submit" size="sm" className="bg-blue-600 hover:bg-blue-700 text-white">
-              <Search className="h-3.5 w-3.5" />
+            <Button
+              type="submit"
+              size="sm"
+              aria-label="Buscar eventos"
+              title="Buscar eventos"
+              className="bg-blue-600 hover:bg-blue-700 text-white"
+            >
+              <Search className="h-3.5 w-3.5" aria-hidden="true" />
             </Button>
-            <Button type="button" variant="outline" size="sm" onClick={handleResetFilters} title="Limpiar filtros">
-              <Filter className="h-3.5 w-3.5" />
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={handleResetFilters}
+              title="Limpiar filtros"
+              aria-label="Limpiar filtros"
+            >
+              <Filter className="h-3.5 w-3.5" aria-hidden="true" />
             </Button>
           </div>
         </div>
@@ -253,7 +270,7 @@ export const AuditLogsView: React.FC = () => {
 
       {/* Error alert */}
       {error && (
-        <div className="p-3 bg-red-50 text-red-700 border border-red-200 rounded-lg text-xs">
+        <div role="alert" className="p-3 bg-red-50 text-red-700 border border-red-200 rounded-lg text-xs">
           {error}
         </div>
       )}
@@ -277,22 +294,22 @@ export const AuditLogsView: React.FC = () => {
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-mono">
               {loading ? (
                 <tr>
-                  <td colSpan={8} className="text-center py-12 text-slate-400">
-                    <Loader2 className="h-6 w-6 animate-spin mx-auto mb-2 text-blue-600" />
-                    Cargando eventos de auditoría...
+                  <td colSpan={8} className="text-center py-12 text-slate-500">
+                    <Loader2 className="h-6 w-6 animate-spin mx-auto mb-2 text-blue-600" aria-hidden="true" />
+                    Cargando eventos de auditoría…
                   </td>
                 </tr>
               ) : logs.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="text-center py-10 text-slate-400">
+                  <td colSpan={8} className="text-center py-10 text-slate-500">
                     No se encontraron registros de auditoría que coincidan con los criterios.
                   </td>
                 </tr>
               ) : (
                 logs.map((log) => (
                   <tr key={log.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition-colors">
-                    <td className="px-4 py-3 font-semibold text-slate-500">#{log.id}</td>
-                    <td className="px-4 py-3 text-slate-600 dark:text-slate-300 font-sans whitespace-nowrap">
+                    <td className="px-4 py-3 font-semibold text-slate-500 tabular-nums">#{log.id}</td>
+                    <td className="px-4 py-3 text-slate-600 dark:text-slate-300 font-sans whitespace-nowrap tabular-nums">
                       {formatTimestamp(log.timestamp)}
                     </td>
                     <td className="px-4 py-3 font-semibold text-slate-800 dark:text-slate-200">
@@ -325,7 +342,7 @@ export const AuditLogsView: React.FC = () => {
                         })}
                         className="h-7 px-2 text-xs text-blue-600 hover:text-blue-700 hover:bg-blue-50"
                       >
-                        <Eye className="h-3.5 w-3.5 mr-1" />
+                        <Eye className="h-3.5 w-3.5 mr-1" aria-hidden="true" />
                         Ver
                       </Button>
                     </td>
@@ -345,13 +362,14 @@ export const AuditLogsView: React.FC = () => {
 
           <div className="flex items-center gap-2">
             <Button
+              type="button"
               variant="outline"
               size="sm"
               onClick={() => setPage((p) => Math.max(p - 1, 1))}
               disabled={page <= 1 || loading}
               className="h-8 px-2.5 text-xs"
             >
-              <ChevronLeft className="h-3.5 w-3.5 mr-1" />
+              <ChevronLeft className="h-3.5 w-3.5 mr-1" aria-hidden="true" />
               Anterior
             </Button>
             <Button
@@ -362,7 +380,7 @@ export const AuditLogsView: React.FC = () => {
               className="h-8 px-2.5 text-xs"
             >
               Siguiente
-              <ChevronRight className="h-3.5 w-3.5 ml-1" />
+              <ChevronRight className="h-3.5 w-3.5 ml-1" aria-hidden="true" />
             </Button>
           </div>
         </div>
@@ -374,16 +392,18 @@ export const AuditLogsView: React.FC = () => {
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-2xl max-w-xl w-full p-6 space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
               <div className="flex items-center gap-2">
-                <FileCode className="h-5 w-5 text-blue-600" />
+                <FileCode className="h-5 w-5 text-blue-600" aria-hidden="true" />
                 <h3 className="font-bold text-slate-900 dark:text-slate-100 text-sm">
                   Detalles del Evento #{selectedDetails.id}
                 </h3>
               </div>
               <button
+                type="button"
                 onClick={() => setSelectedDetails(null)}
-                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                aria-label="Cerrar detalles del evento"
+                className="text-slate-500 hover:text-slate-600 dark:hover:text-slate-200 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-1"
               >
-                <X className="h-5 w-5" />
+                <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
@@ -402,7 +422,7 @@ export const AuditLogsView: React.FC = () => {
               </div>
               <div className="col-span-2">
                 <span className="text-slate-500">Marca temporal UTC:</span>{" "}
-                <span className="font-mono text-slate-800 dark:text-slate-200">
+                <span className="font-mono text-slate-800 dark:text-slate-200 tabular-nums">
                   {selectedDetails.timestamp}
                 </span>
               </div>

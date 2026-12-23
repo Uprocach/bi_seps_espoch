@@ -1,6 +1,6 @@
 import { clsx, type ClassValue } from "clsx"
 import { twMerge } from "tailwind-merge"
-import type { Segment } from "@/services/httpClient"
+import type { Segment, SegmentCode } from "@/services/httpClient"
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
@@ -26,6 +26,22 @@ export function formatPercent(value: number | null | undefined, decimals = 2): s
 }
 
 export type IndicatorUnit = "usd" | "ratio" | "percent" | (string & {})
+
+/**
+ * Traduce la unidad técnica del indicador a una etiqueta legible para la interfaz.
+ */
+export function formatIndicatorUnit(unit?: IndicatorUnit | null): string {
+  switch (unit) {
+    case "percent":
+      return "Porcentaje"
+    case "usd":
+      return "USD"
+    case "ratio":
+      return "Ratio"
+    default:
+      return unit || "N/D"
+  }
+}
 
 /**
  * Formatea el valor de un indicador financiero según su unidad ("usd", "ratio", "percent").
@@ -99,4 +115,8 @@ export function formatSegmentFilterLabel(
     shortLabel: segment.label.replace("Segmento ", "Seg "),
     frequencyBadge: segment.reporting_frequency === "quarterly" ? "Trimestral" : null
   }
+}
+
+export function formatSegmentShortLabel(segment: SegmentCode): string {
+  return segment.replace("SEGMENTO_", "Seg ").replace("_MUTUALISTA", " Mut")
 }

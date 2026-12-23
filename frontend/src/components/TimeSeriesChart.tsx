@@ -13,7 +13,7 @@ import { Download, Printer } from "lucide-react"
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { formatCurrency, formatPercent } from "@/lib/utils"
+import { formatCurrency, formatIndicatorUnit, formatIndicatorValue } from "@/lib/utils"
 import { exportSeriesToCsv } from "@/lib/exportUtils"
 import type { IndicatorSeriesResponse, Series, SeriesPoint } from "@/services/httpClient"
 
@@ -43,9 +43,9 @@ export const TimeSeriesChart: React.FC<TimeSeriesChartProps> = ({
   if (isLoading) {
     return (
       <Card className="h-96 flex items-center justify-center border-slate-200">
-        <div className="flex flex-col items-center gap-2 text-slate-400">
-          <div className="h-8 w-8 animate-spin rounded-full border-2 border-emerald-600 border-t-transparent" />
-          <span className="text-xs font-medium">Cargando serie histórica...</span>
+        <div className="flex flex-col items-center gap-2 text-slate-500">
+          <div className="h-8 w-8 animate-spin rounded-full border-2 border-emerald-600 border-t-transparent" aria-hidden="true" />
+          <span className="text-xs font-medium">Cargando serie histórica…</span>
         </div>
       </Card>
     )
@@ -56,7 +56,7 @@ export const TimeSeriesChart: React.FC<TimeSeriesChartProps> = ({
       <Card className="h-96 flex items-center justify-center border-slate-200">
         <div className="text-center text-slate-500 max-w-sm px-4">
           <p className="text-sm font-semibold text-slate-700 mb-1">Sin información para graficar</p>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-500">
             {error || "Selecciona una cooperativa o ajusta los filtros de segmento para visualizar las tendencias."}
           </p>
         </div>
@@ -118,22 +118,20 @@ export const TimeSeriesChart: React.FC<TimeSeriesChartProps> = ({
                       {seriesObj?.label || item.dataKey}
                     </span>
                   </div>
-                  <span className="font-mono font-bold text-slate-900">
-                    {indicator.unit === "usd"
-                      ? formatCurrency(item.value)
-                      : indicator.unit === "ratio"
-                      ? Number(item.value).toFixed(indicator.decimals ?? 2)
-                      : formatPercent(item.value, indicator.decimals)}
+                  <span className="font-mono font-bold text-slate-900 tabular-nums">
+                    {formatIndicatorValue(item.value, indicator.unit, {
+                      decimals: indicator.decimals ?? 2
+                    })}
                   </span>
                 </div>
                 {num !== undefined && den !== undefined && (
-                  <div className="text-[10px] text-slate-400 pl-3.5 flex justify-between font-mono">
+                  <div className="text-[11px] text-slate-500 pl-3.5 flex justify-between font-mono">
                     <span>Num: {formatCurrency(num)}</span>
                     <span>Den: {formatCurrency(den)}</span>
                   </div>
                 )}
                 {count > 1 && (
-                  <div className="text-[10px] text-slate-400 pl-3.5">
+                  <div className="text-[11px] text-slate-500 pl-3.5">
                     Entidades activas: <span className="font-semibold text-slate-600">{count}</span>
                   </div>
                 )}
@@ -147,25 +145,28 @@ export const TimeSeriesChart: React.FC<TimeSeriesChartProps> = ({
 
   return (
     <Card className="border-slate-200/80 shadow-sm overflow-hidden print:border-none print:shadow-none">
-      <CardHeader className="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-2 space-y-2 sm:space-y-0">
-        <div>
-          <CardTitle className="text-base font-bold text-slate-900 flex items-center gap-2">
-            <span>Evolución Mensual: {indicator.name}</span>
-            <span className="text-xs font-normal text-slate-500 font-mono">
+      <CardHeader className="flex flex-col sm:flex-row items-start sm:items-start justify-between gap-3 pb-2">
+        <div className="min-w-0">
+          <CardTitle className="text-base font-bold text-slate-900 leading-snug">
+            Evolución Mensual: {indicator.name}
+          </CardTitle>
+          <CardDescription className="text-xs text-slate-500 mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+            <span className="font-mono text-slate-600 tabular-nums">
               ({period_range.from} a {period_range.to})
             </span>
-          </CardTitle>
-          <CardDescription className="text-xs text-slate-500 mt-0.5">
-            Metodología Oficial SEPS {indicator.seps_ficha_number ? `(Ficha Nº ${indicator.seps_ficha_number})` : ""} - Agregado por Ratio de Sumas
+            <span aria-hidden="true">•</span>
+            <span>
+              Metodología Oficial SEPS {indicator.seps_ficha_number ? `(Ficha Nº ${indicator.seps_ficha_number})` : ""} - Agregado por Ratio de Sumas
+            </span>
           </CardDescription>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 print:hidden">
+        <div className="flex flex-wrap items-center gap-2 print:hidden shrink-0">
           <Badge variant="slate" className="text-[11px] font-mono">
             {series.length} {series.length === 1 ? "serie" : "series"}
           </Badge>
           <Badge variant={indicator.polarity === "lower_is_better" ? "gold" : "mint"} className="text-[11px]">
-            Unidad: {indicator.unit}
+            Unidad: {formatIndicatorUnit(indicator.unit)}
           </Badge>
           {canExport && (
             <Button
@@ -174,7 +175,7 @@ export const TimeSeriesChart: React.FC<TimeSeriesChartProps> = ({
               onClick={() => exportSeriesToCsv(seriesData)}
               className="h-8 text-xs gap-1.5 text-slate-700 hover:text-emerald-800"
             >
-              <Download className="h-3.5 w-3.5 text-emerald-700" /> Exportar CSV
+              <Download className="h-3.5 w-3.5 text-emerald-700" aria-hidden="true" /> Exportar CSV
             </Button>
           )}
           <Button
@@ -183,7 +184,7 @@ export const TimeSeriesChart: React.FC<TimeSeriesChartProps> = ({
             onClick={() => window.print()}
             className="h-8 text-xs gap-1.5 text-slate-600 hover:text-slate-900"
           >
-            <Printer className="h-3.5 w-3.5 text-slate-500" /> Imprimir Ficha
+            <Printer className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" /> Imprimir Ficha
           </Button>
         </div>
       </CardHeader>
@@ -225,11 +226,9 @@ export const TimeSeriesChart: React.FC<TimeSeriesChartProps> = ({
                 tickLine={false}
                 axisLine={false}
                 tickFormatter={(v) =>
-                  indicator.unit === "usd"
-                    ? formatCurrency(v)
-                    : indicator.unit === "ratio"
-                    ? Number(v).toFixed(2)
-                    : `${v}%`
+                  formatIndicatorValue(Number(v), indicator.unit, {
+                    decimals: indicator.decimals ?? 2
+                  })
                 }
                 domain={["dataMin - 0.5", "dataMax + 0.5"]}
               />

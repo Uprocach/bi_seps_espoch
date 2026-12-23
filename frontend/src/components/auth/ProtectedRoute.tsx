@@ -23,9 +23,9 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
     return (
       <div className="flex flex-col items-center justify-center p-8 md:p-14 my-6 bg-white border border-slate-200/80 rounded-2xl max-w-2xl mx-auto text-center shadow-xs">
         <div className="p-3.5 bg-emerald-50 text-emerald-700 rounded-2xl mb-4 border border-emerald-100">
-          <Lock className="w-7 h-7" />
+          <Lock className="w-7 h-7" aria-hidden="true" />
         </div>
-        <h3 className="text-xl font-bold text-slate-900 font-serif mb-2">
+        <h3 className="text-xl font-bold text-slate-900 mb-2">
           {fallbackTitle}
         </h3>
         <p className="text-xs sm:text-sm text-slate-500 mb-6 max-w-md leading-relaxed">
@@ -36,7 +36,7 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
           className="gap-2 bg-emerald-700 hover:bg-emerald-800 text-white font-medium text-xs px-5 py-2.5 rounded-xl shadow-xs"
         >
           <span>Acceder con Credenciales Institucionales</span>
-          <ArrowRight className="w-4 h-4" />
+          <ArrowRight className="w-4 h-4" aria-hidden="true" />
         </Button>
       </div>
     )
@@ -50,7 +50,7 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
     return (
       <div className="flex flex-col items-center justify-center p-8 md:p-12 my-6 bg-rose-50/50 border border-rose-200 rounded-2xl max-w-xl mx-auto text-center">
         <div className="p-3 bg-rose-100 text-rose-600 rounded-xl mb-3">
-          <ShieldAlert className="w-6 h-6" />
+          <ShieldAlert className="w-6 h-6" aria-hidden="true" />
         </div>
         <h3 className="text-base font-bold text-rose-900 mb-1">
           Permisos Insuficientes (HTTP 403)

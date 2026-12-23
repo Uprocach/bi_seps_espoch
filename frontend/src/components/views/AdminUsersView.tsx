@@ -191,7 +191,7 @@ export const AdminUsersView: React.FC = () => {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Users className="h-6 w-6 text-emerald-600 dark:text-emerald-400" />
+            <Users className="h-6 w-6 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
             Gestión de Usuarios Acreditados
           </h1>
           <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -205,7 +205,7 @@ export const AdminUsersView: React.FC = () => {
             download
             className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
           >
-            <Download className="h-3.5 w-3.5 text-slate-500" />
+            <Download className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
             Descargar Plantilla CSV
           </a>
           <button
@@ -215,14 +215,14 @@ export const AdminUsersView: React.FC = () => {
             }}
             className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-600 bg-emerald-50 px-3 py-1.5 text-xs font-medium text-emerald-700 hover:bg-emerald-100 dark:border-emerald-500 dark:bg-emerald-950/40 dark:text-emerald-300"
           >
-            <Upload className="h-3.5 w-3.5" />
+            <Upload className="h-3.5 w-3.5" aria-hidden="true" />
             Importar Lista (CSV)
           </button>
           <button
             onClick={() => setIsNewUserModalOpen(true)}
             className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm hover:bg-emerald-500"
           >
-            <UserPlus className="h-3.5 w-3.5" />
+            <UserPlus className="h-3.5 w-3.5" aria-hidden="true" />
             Nuevo Usuario
           </button>
         </div>
@@ -239,14 +239,19 @@ export const AdminUsersView: React.FC = () => {
         >
           <div className="flex items-center gap-2">
             {statusMessage.type === "success" ? (
-              <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+              <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" aria-hidden="true" />
             ) : (
-              <AlertCircle className="h-4 w-4 text-rose-600 shrink-0" />
+              <AlertCircle className="h-4 w-4 text-rose-600 shrink-0" aria-hidden="true" />
             )}
             <span>{statusMessage.text}</span>
           </div>
-          <button onClick={() => setStatusMessage(null)} className="text-slate-400 hover:text-slate-600">
-            ×
+          <button
+            type="button"
+            onClick={() => setStatusMessage(null)}
+            aria-label="Cerrar mensaje"
+            className="text-slate-500 hover:text-slate-600 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+          >
+            <span aria-hidden="true">×</span>
           </button>
         </div>
       )}
@@ -258,39 +263,44 @@ export const AdminUsersView: React.FC = () => {
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Padrón Total</span>
-          <p className="mt-1 text-2xl font-bold text-slate-900 dark:text-white">{users.length}</p>
-          <span className="text-[10px] text-slate-400">Cuentas registradas en el sistema</span>
+          <p className="mt-1 text-2xl font-bold text-slate-900 dark:text-white tabular-nums">{users.length}</p>
+          <span className="text-[11px] text-slate-500 dark:text-slate-400">Cuentas registradas en el sistema</span>
         </div>
         <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Usuarios Activos</span>
-          <p className="mt-1 text-2xl font-bold text-emerald-600 dark:text-emerald-400">{totalActive}</p>
-          <span className="text-[10px] text-slate-400">Habilitados para consultar microdatos</span>
+          <p className="mt-1 text-2xl font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">{totalActive}</p>
+          <span className="text-[11px] text-slate-500 dark:text-slate-400">Habilitados para consultar microdatos</span>
         </div>
         <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Pendientes Cambio de Clave</span>
-          <p className="mt-1 text-2xl font-bold text-amber-600 dark:text-amber-400">{totalPendingChange}</p>
-          <span className="text-[10px] text-slate-400">Con contraseña temporal de primer acceso</span>
+          <p className="mt-1 text-2xl font-bold text-amber-600 dark:text-amber-400 tabular-nums">{totalPendingChange}</p>
+          <span className="text-[11px] text-slate-500 dark:text-slate-400">Con contraseña temporal de primer acceso</span>
         </div>
       </div>
 
       {/* Barra de Filtros y Búsqueda */}
       <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-3 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+          <label htmlFor="admin-user-search" className="sr-only">
+            Buscar usuario por nombre, correo o usuario institucional
+          </label>
+          <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-500" aria-hidden="true" />
           <input
-            type="text"
+            id="admin-user-search"
+            type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Buscar por nombre, correo (ej. @espoch.edu.ec) o usuario..."
-            className="w-full rounded-lg border border-slate-200 bg-slate-50 pl-9 pr-3 py-1.5 text-xs text-slate-900 focus:border-emerald-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+            placeholder="Buscar por nombre, correo (ej. @espoch.edu.ec) o usuario…"
+            className="w-full rounded-lg border border-slate-200 bg-slate-50 pl-9 pr-3 py-1.5 text-xs text-slate-900 focus:border-emerald-500 focus:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
           />
         </div>
 
         <div className="flex items-center gap-2">
           <select
+            aria-label="Filtrar por rol"
             value={roleFilter}
             onChange={(e) => setRoleFilter(e.target.value)}
-            className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-700 focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+            className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-700 focus:border-emerald-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
           >
             <option value="all">Todos los Roles</option>
             <option value="investigador">Investigadores</option>
@@ -298,11 +308,13 @@ export const AdminUsersView: React.FC = () => {
             <option value="administrador">Administradores</option>
           </select>
           <button
+            type="button"
             onClick={() => fetchUsers()}
             title="Recargar listado"
-            className="rounded-lg border border-slate-200 bg-slate-50 p-1.5 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+            aria-label="Recargar listado"
+            className="rounded-lg border border-slate-200 bg-slate-50 p-1.5 text-slate-600 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-1 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
           >
-            <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
+            <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -325,14 +337,14 @@ export const AdminUsersView: React.FC = () => {
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {loading && users.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="py-8 text-center text-slate-400">
-                    <Loader2 className="mx-auto h-5 w-5 animate-spin text-emerald-600" />
-                    <span className="mt-2 block text-xs">Cargando usuarios...</span>
+                  <td colSpan={7} className="py-8 text-center text-slate-500">
+                    <Loader2 className="mx-auto h-5 w-5 animate-spin text-emerald-600" aria-hidden="true" />
+                    <span className="mt-2 block text-xs">Cargando usuarios…</span>
                   </td>
                 </tr>
               ) : filteredUsers.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="py-8 text-center text-slate-400">
+                  <td colSpan={7} className="py-8 text-center text-slate-500">
                     No se encontraron usuarios con los criterios de búsqueda.
                   </td>
                 </tr>
@@ -366,10 +378,14 @@ export const AdminUsersView: React.FC = () => {
                         className={`inline-flex items-center gap-1 text-[11px] font-medium ${
                           u.is_active
                             ? "text-emerald-600 dark:text-emerald-400"
-                            : "text-slate-400 dark:text-slate-500 line-through"
+                            : "text-slate-500 dark:text-slate-400 line-through"
                         }`}
                       >
-                        {u.is_active ? <CheckCircle2 className="h-3 w-3" /> : <XCircle className="h-3 w-3" />}
+                        {u.is_active ? (
+                          <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
+                        ) : (
+                          <XCircle className="h-3 w-3" aria-hidden="true" />
+                        )}
                         {u.is_active ? "Activo" : "Inactivo"}
                       </span>
                     </td>
@@ -379,22 +395,26 @@ export const AdminUsersView: React.FC = () => {
                           Temporal
                         </span>
                       ) : (
-                        <span className="text-[10px] text-slate-400">Personal</span>
+                        <span className="text-[10px] text-slate-500">Personal</span>
                       )}
                     </td>
                     <td className="px-4 py-3 text-right">
                       <div className="flex items-center justify-end gap-1.5">
                         <button
+                          type="button"
                           onClick={() => handleResetPassword(u.id, u.username)}
                           title="Restablecer a contraseña temporal (nombre.apellido)"
-                          className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-amber-600 dark:hover:bg-slate-800 dark:hover:text-amber-400"
+                          aria-label={`Restablecer contraseña de ${u.username}`}
+                          className="rounded p-1 text-slate-500 hover:bg-slate-100 hover:text-amber-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 dark:hover:bg-slate-800 dark:hover:text-amber-400"
                         >
-                          <KeyRound className="h-3.5 w-3.5" />
+                          <KeyRound className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>
                         <button
+                          type="button"
                           onClick={() => handleToggleActive(u.id)}
                           title={u.is_active ? "Desactivar acceso" : "Reactivar acceso"}
-                          className={`rounded px-2 py-0.5 text-[10px] font-medium border ${
+                          aria-label={`${u.is_active ? "Desactivar" : "Reactivar"} acceso de ${u.username}`}
+                          className={`rounded px-2 py-0.5 text-[10px] font-medium border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 ${
                             u.is_active
                               ? "border-slate-200 text-slate-600 hover:bg-rose-50 hover:text-rose-600 dark:border-slate-700 dark:text-slate-300"
                               : "border-emerald-300 text-emerald-600 hover:bg-emerald-50 dark:border-emerald-800 dark:text-emerald-400"
@@ -417,7 +437,7 @@ export const AdminUsersView: React.FC = () => {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
           <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl dark:bg-slate-900">
             <h3 className="text-base font-semibold text-slate-900 dark:text-white flex items-center gap-2">
-              <UserPlus className="h-5 w-5 text-emerald-600" />
+              <UserPlus className="h-5 w-5 text-emerald-600" aria-hidden="true" />
               Registrar Usuario Institucional
             </h3>
             <p className="mt-1 text-xs text-slate-500">
@@ -426,10 +446,11 @@ export const AdminUsersView: React.FC = () => {
 
             <form onSubmit={handleCreateUser} className="mt-4 space-y-3">
               <div>
-                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
+                <label htmlFor="new-user-fullname" className="block text-xs font-medium text-slate-700 dark:text-slate-300">
                   Nombre Completo
                 </label>
                 <input
+                  id="new-user-fullname"
                   type="text"
                   required
                   value={newFullName}
@@ -440,10 +461,11 @@ export const AdminUsersView: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
+                <label htmlFor="new-user-email" className="block text-xs font-medium text-slate-700 dark:text-slate-300">
                   Correo Institucional (@espoch.edu.ec)
                 </label>
                 <input
+                  id="new-user-email"
                   type="email"
                   required
                   value={newEmail}
@@ -460,10 +482,11 @@ export const AdminUsersView: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
+                <label htmlFor="new-user-username" className="block text-xs font-medium text-slate-700 dark:text-slate-300">
                   Usuario Institucional (Nombre de Acceso)
                 </label>
                 <input
+                  id="new-user-username"
                   type="text"
                   required
                   value={newUsername}
@@ -474,10 +497,11 @@ export const AdminUsersView: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
+                <label htmlFor="new-user-role" className="block text-xs font-medium text-slate-700 dark:text-slate-300">
                   Rol Asignado
                 </label>
                 <select
+                  id="new-user-role"
                   value={newRole}
                   onChange={(e) => setNewRole(e.target.value as Role)}
                   className="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
@@ -501,7 +525,7 @@ export const AdminUsersView: React.FC = () => {
                   disabled={isSubmitting}
                   className="rounded-lg bg-emerald-600 px-4 py-1.5 text-xs font-medium text-white hover:bg-emerald-500 disabled:opacity-50"
                 >
-                  {isSubmitting ? "Registrando..." : "Crear Usuario"}
+                  {isSubmitting ? "Registrando…" : "Crear Usuario"}
                 </button>
               </div>
             </form>
@@ -514,7 +538,7 @@ export const AdminUsersView: React.FC = () => {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
           <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl dark:bg-slate-900">
             <h3 className="text-base font-semibold text-slate-900 dark:text-white flex items-center gap-2">
-              <Upload className="h-5 w-5 text-emerald-600" />
+              <Upload className="h-5 w-5 text-emerald-600" aria-hidden="true" />
               Carga Masiva de Usuarios (Padrón ~100)
             </h3>
             <p className="mt-1 text-xs text-slate-500">
@@ -523,7 +547,11 @@ export const AdminUsersView: React.FC = () => {
             </p>
 
             <div className="mt-3">
+              <label htmlFor="bulk-users-csv" className="sr-only">
+                Contenido CSV con usuarios, correos y roles
+              </label>
               <textarea
+                id="bulk-users-csv"
                 rows={8}
                 value={bulkCsvText}
                 onChange={(e) => setBulkCsvText(e.target.value)}
@@ -553,7 +581,7 @@ export const AdminUsersView: React.FC = () => {
                 download
                 className="inline-flex items-center gap-1 text-xs text-emerald-600 hover:underline"
               >
-                <Download className="h-3 w-3" />
+                <Download className="h-3 w-3" aria-hidden="true" />
                 Descargar formato ejemplo
               </a>
               <div className="flex items-center gap-2">
@@ -570,7 +598,7 @@ export const AdminUsersView: React.FC = () => {
                   disabled={isSubmitting || !bulkCsvText.trim()}
                   className="rounded-lg bg-emerald-600 px-4 py-1.5 text-xs font-medium text-white hover:bg-emerald-500 disabled:opacity-50"
                 >
-                  {isSubmitting ? "Importando..." : "Importar Padrón"}
+                  {isSubmitting ? "Importando…" : "Importar Padrón"}
                 </button>
               </div>
             </div>
